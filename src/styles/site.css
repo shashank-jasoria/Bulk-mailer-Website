@@ -1325,3 +1325,62 @@ a:focus-visible {
   height: 100%;
   object-fit: cover;
 }
+
+.tutorial-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  padding-right: 20px;
+}
+.tutorial-button-box {
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  padding: 10px 15px;
+}
+.tutorial-button-box:hover {
+  background: var(--bg-hover);
+}
+
+.watch-tutorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.watch-tutorial:hover {
+  color: var(--accent-text);
+}
+
+.watch-tutorial:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.youtube-icon {
+  width: 18px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.watch-tutorial:hover .youtube-icon {
+  transform: scale(1.1);
+}

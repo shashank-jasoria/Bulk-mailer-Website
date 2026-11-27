@@ -1,10 +1,10 @@
 export const site = {
   // Temporary product name. Change this once the final brand name is decided.
   name: "Pacemailer",
-  chromeStoreUrl: "#",
-  loginUrl: "#",
+  chromeStoreUrl: "https://chromewebstore.google.com/detail/pacemailer-cold-email-job/kdloajdebioefnmcbeeajnaladffgpem?authuser=0&hl=en",
+  loginUrl: "https://pacemailer.com/login",
   docsUrl: "#",
-  pricingUrl: "#pricing",
+  pricingUrl: "https://pacemailer.com/pricing",
 };
 
 export const workflow = [

@@ -1,14 +1,8 @@
-/**
- * Single source of truth for SEO on public static Pacemailer website routes.
- * Used by both the production prerender script and the live React application.
- * Blog article metadata stays in BlogArticlePage/useArticleMetadata.
- *
- */
 export const PUBLIC_PAGE_SEO = {
   "/": {
-    title: "Pacemailer | LinkedIn Prospecting and Email Outreach",
+    title: "PaceMailer | Cold Email & LinkedIn Email Finder",
     description:
-      "Use Pacemailer's Chrome extension to discover professional contacts, check emails, and manage personalized outreach.",
+      "PaceMailer is a Chrome extension for cold email outreach, LinkedIn prospecting, email discovery, verification and personalized job outreach.",
   },
   "/about": {
     title: "About Pacemailer | Email Outreach Tools",

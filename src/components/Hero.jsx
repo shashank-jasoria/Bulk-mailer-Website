@@ -16,12 +16,12 @@ export default function Hero({ site }) {
             Browser extension + outreach workspace
           </div>
           <h1>
-            Cold mailing for jobs just got <span>easier</span>
+            Cold Email Outreach Made Easier with <span>PaceMailer</span>
           </h1>
           <p className="hero__lead">
-            Optimize your cold outreach by sending hundreds of personalized
-            emails using reusable templates and recipient specific details all
-            with the click of a button.
+            PaceMailer is a Chrome extension that helps job seekers, recruiters
+            and sales professionals save emails, manage contacts and send
+            personalized cold emails using reusable templates.
           </p>
           <div className="hero__actions">
             <a
@@ -68,23 +68,40 @@ export default function Hero({ site }) {
           </div>
         </div> */}
       </div>
+      <div className="container reveal">
+        <div class="tutorial-container">
+          <a
+            href="https://www.youtube.com/watch?v=P09A32zI-Fk"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="watch-tutorial tutorial-button-box"
+          >
+            <span>Watch Tutorial</span>
 
-      <div className="container benefit-strip reveal">
-        <article>
-          <span className="benefit-strip__index">01</span>
-          <strong>Capture faster</strong>
-          <p>Save the prospect while the context is still in front of you.</p>
-        </article>
-        <article>
-          <span className="benefit-strip__index">02</span>
-          <strong>Send smarter</strong>
-          <p>Verify addresses and reuse personalized templates.</p>
-        </article>
-        <article>
-          <span className="benefit-strip__index">03</span>
-          <strong>Stay organized</strong>
-          <p>Manage contacts, activity, and outreach from one account.</p>
-        </article>
+            <svg class="youtube-icon" viewBox="0 0 24 18" aria-hidden="true">
+              <rect x="1" y="2" width="22" height="14" rx="4" fill="#FF0000" />
+              <path d="M10 6 L16 9 L10 12 Z" fill="#FFFFFF" />
+            </svg>
+          </a>
+        </div>
+
+        <div className=" benefit-strip ">
+          <article>
+            <span className="benefit-strip__index">01</span>
+            <strong>Capture faster</strong>
+            <p>Save the prospect while the context is still in front of you.</p>
+          </article>
+          <article>
+            <span className="benefit-strip__index">02</span>
+            <strong>Send smarter</strong>
+            <p>Verify addresses and reuse personalized templates.</p>
+          </article>
+          <article>
+            <span className="benefit-strip__index">03</span>
+            <strong>Stay organized</strong>
+            <p>Manage contacts, activity, and outreach from one account.</p>
+          </article>
+        </div>
       </div>
     </section>
   );

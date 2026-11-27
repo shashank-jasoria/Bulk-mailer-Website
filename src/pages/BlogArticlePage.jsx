@@ -126,7 +126,7 @@ function useArticleMetadata(article) {
     schemas.forEach((schema) => {
       const script = document.createElement("script");
       script.type = "application/ld+json";
-      script.dataset.PacemailerBlogSchema = "true";
+      script.dataset.pacemailerBlogSchema = "true";
       script.textContent = JSON.stringify(schema).replace(/</g, "\\u003c");
       document.head.appendChild(script);
       cleanups.push(() => script.remove());

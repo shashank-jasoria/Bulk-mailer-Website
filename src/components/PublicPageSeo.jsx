@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { getBlogArticle } from "../data/blogArticles_v1";
+import { getBlogArticle } from "../data/blogArticles";
 import { PUBLIC_PAGE_SEO } from "../data/publicPageSeo";
 
 function setMeta(key, value, property = false) {
