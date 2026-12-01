@@ -406,7 +406,7 @@ a:focus-visible {
 .hero h1 {
   max-width: 720px;
   margin: 0;
-  font-size: 5rem;
+  font-size: 3.5rem;
   line-height: 1.05;
   letter-spacing: -2px;
   font-weight: 790;
@@ -437,7 +437,7 @@ a:focus-visible {
 
 .hero__lead {
   max-width: 61rem;
-  margin: 28px 0 0;
+  margin: 22px 0 0;
   color: var(--text-secondary);
   font-size: 1.6rem;
   line-height: 1.75;
