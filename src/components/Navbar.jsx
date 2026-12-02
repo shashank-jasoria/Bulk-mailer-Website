@@ -6,7 +6,7 @@ import useNotification from "../context/notifications/useNotification.jsx";
 
 const navItems = [
   { label: "About", href: "/about" },
-  { label: "Pricing", href: "/pricing" },
+  // { label: "Pricing", href: "/pricing" },
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/contact" },
 ];
