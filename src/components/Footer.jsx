@@ -1,6 +1,7 @@
 // import { Mail, Linkedin, Youtube } from "lucide-react";
 import {
   Zap,
+  Mail,
   Users,
   Target,
   ArrowRight,
@@ -12,13 +13,11 @@ import "../styles/Footer.css";
 import { Link } from "react-router-dom";
 
 export default function Footer({ site, darkMode }) {
-  console.log("site", site);
   return (
     <>
       <footer className="site-footer">
         <OutreachBanner darkMode={darkMode} />
         <div className="site-footer__inner">
-          {/* Brand */}
           <div className="site-footer__brand">
             <div className="site-footer__brand-top">
               <div className="site-footer__logo">
@@ -27,31 +26,34 @@ export default function Footer({ site, darkMode }) {
 
               <div className="site-footer__brand-text">
                 <h2>PaceMailer</h2>
-                <p>LinkedIn Email Extractor</p>
+                <p>Email Productivity Workspace</p>
               </div>
             </div>
 
             <p className="site-footer__description">
-              Extract LinkedIn contacts, generate professional emails and
-              automate your outreach — all in one simple extension.
+              Manage contacts, create personalized text and HTML templates, and
+              send emails through your connected account.
             </p>
 
             <div className="site-footer__socials">
-              <a href="#" aria-label="LinkedIn" className="site-footer__social">
-                {/* <Linkedin /> */}
-              </a>
+              <a
+                href="#"
+                aria-label="LinkedIn"
+                className="site-footer__social"
+              ></a>
 
               <a href="#" aria-label="X" className="site-footer__social">
                 <span className="site-footer__x-logo">𝕏</span>
               </a>
 
-              <a href="#" aria-label="YouTube" className="site-footer__social">
-                {/* <Youtube /> */}
-              </a>
+              <a
+                href="#"
+                aria-label="YouTube"
+                className="site-footer__social"
+              ></a>
             </div>
           </div>
 
-          {/* Navigation */}
           <div className="site-footer__links">
             <div className="site-footer__column">
               <h3>Resources</h3>
@@ -84,7 +86,6 @@ export default function Footer({ site, darkMode }) {
             </div>
           </div>
 
-          {/* Copyright */}
           <p className="site-footer__copyright">
             © 2026 PaceMailer. All rights reserved.
           </p>
@@ -100,14 +101,10 @@ function OutreachBanner({ darkMode }) {
     : "/footer-banner-light.png";
   return (
     <section className="outreach-banner">
-      {/* decorative background */}
       <div className="outreach-banner__wave outreach-banner__wave--left" />
       <div className="outreach-banner__wave outreach-banner__wave--right" />
 
       <div className="outreach-banner__content">
-        {/* ==============================
-            LEFT
-        ============================== */}
         <div className="outreach-banner__main">
           <div className="outreach-banner__badge">
             <Zap size={15} />
@@ -121,13 +118,13 @@ function OutreachBanner({ darkMode }) {
           </h2>
 
           <p className="outreach-banner__subtitle">
-            Send cold emails faster, get more interviews, and land your next job
-            with Pacemailer.
+            Spend less time formatting emails and more time on meaningful
+            professional correspondence.
           </p>
 
           <div className="outreach-banner__cta">
             <a
-              href="https://chromewebstore.google.com/detail/pacemailer-cold-email-job/kdloajdebioefnmcbeeajnaladffgpem"
+              href="https://chromewebstore.google.com/detail/kdloajdebioefnmcbeeajnaladffgpem"
               target="_blank"
               rel="noopener noreferrer"
               className="outreach-banner__button"
@@ -140,69 +137,10 @@ function OutreachBanner({ darkMode }) {
               No credit card required
             </span>
           </div>
-          {/* <div className="outreach-banner__benefits">
-            <div className="outreach-banner__benefit">
-              <span className="outreach-banner__benefit-icon">
-                <Zap />
-              </span>
-
-              <span>Save time</span>
-            </div>
-
-            <div className="outreach-banner__benefit">
-              <span className="outreach-banner__benefit-icon">
-                <Users />
-              </span>
-
-              <span>Grow your network</span>
-            </div>
-
-            <div className="outreach-banner__benefit">
-              <span className="outreach-banner__benefit-icon outreach-banner__benefit-icon--success">
-                <Target />
-              </span>
-
-              <span>Work smarter</span>
-            </div>
-          </div> */}
         </div>
         <div className="">
           <img src={imageSrc} className="footer-img" alt="" />
         </div>
-
-        {/* <div className="outreach-banner__illustration" aria-hidden="true">
-          <Sparkles className="outreach-banner__spark outreach-banner__spark--one" />
-          <Sparkles className="outreach-banner__spark outreach-banner__spark--two" />
-
-          <div className="outreach-banner__plane">
-            <Send />
-          </div>
-
-          <div className="outreach-banner__profile">
-            <span className="outreach-banner__profile-icon">
-              <UserRound />
-            </span>
-
-            <div className="outreach-banner__profile-lines">
-              <span />
-              <span />
-            </div>
-          </div>
-
-          <svg
-            className="outreach-banner__path"
-            viewBox="0 0 230 110"
-            fill="none"
-          >
-            <path
-              d="M20 8C7 30 10 59 37 65C69 72 80 45 110 60C133 72 131 95 171 91C194 89 201 75 220 96"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeDasharray="6 7"
-            />
-          </svg>
-        </div> */}
       </div>
     </section>
   );

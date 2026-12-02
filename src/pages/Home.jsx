@@ -41,33 +41,7 @@ export default function Home() {
 
       <Faq />
 
-      {/* <section className="section final-cta">
-        <div className="container final-cta__panel reveal">
-          <div>
-            <p className="section-kicker section-kicker--light">
-              Ready when the prospect is
-            </p>
-
-            <h2>
-              Keep prospecting, contact capture, and outreach in the same
-              rhythm.
-            </h2>
-
-            <p>
-              Install the extension, create your account, and build the rest of
-              the workflow around the way you already research people and
-              companies.
-            </p>
-          </div>
-
-          <a
-            className="button button--light button--large"
-            href={site.chromeStoreUrl}
-          >
-            Get the extension <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section> */}
+      
     </div>
   );
 }

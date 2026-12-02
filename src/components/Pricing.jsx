@@ -48,7 +48,7 @@ const plans = [
     price: "₹0",
     oldPrice: null,
     priceSuffix: "/ month",
-    summary: "Perfect for trying out the extension and basic outreach.",
+    summary: "Perfect for trying out the extension and everyday email.",
     buttonText: "Get Started Free",
     popular: false,
     discount: false,
@@ -91,7 +91,7 @@ const plans = [
       },
       {
         icon: EyeOff,
-        text: "Cannot see who opened the mail",
+        text: "Open tracking not included",
         tone: "danger",
       },
     ],
@@ -105,7 +105,7 @@ const plans = [
     // price: "₹49",
     oldPrice: "₹99",
     priceSuffix: "/ month",
-    summary: "More capacity and essential features for consistent outreach.",
+    summary: "More capacity and essential features for professional correspondence.",
     buttonText: "Get Core Plan",
     popular: true,
     discount: true,
@@ -148,7 +148,7 @@ const plans = [
       },
       {
         icon: EyeOff,
-        text: "Cannot see who opened the mail",
+        text: "Open tracking not included",
         tone: "danger",
       },
     ],
@@ -162,7 +162,7 @@ const plans = [
     // price: "₹199",
     oldPrice: "₹399",
     priceSuffix: "/ month",
-    summary: "Unlock advanced features and scale your outreach.",
+    summary: "Unlock advanced templates, account options, and activity insights.",
     buttonText: "Get Pro Plan",
     popular: false,
     discount: true,
@@ -205,7 +205,7 @@ const plans = [
       },
       {
         icon: Eye,
-        text: "Can see who opened the mail",
+        text: "Estimated email-open activity",
         tone: "primary",
       },
     ],
@@ -936,12 +936,11 @@ export default function Pricing({
           )}
 
           <h1 className="pricing-title">
-            Choose the plan that fits <span>your outreach</span>
+            Choose the plan that fits <span>your email workflow</span>
           </h1>
 
           <p className="pricing-subtitle">
-            Extract LinkedIn contacts, generate emails and send personalized
-            outreach —
+            Organize contacts, create reusable templates, and personalize emails —
             <br className="pricing-desktop-break" />
             with features that grow with you.
           </p>

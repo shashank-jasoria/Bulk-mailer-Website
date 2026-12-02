@@ -9,6 +9,7 @@ export default function ProductSection({
   badge,
   videoSrc,
   posterSrc,
+  preview,
 }) {
   return (
     <section className="product-section">
@@ -29,11 +30,15 @@ export default function ProductSection({
 
         <div className="product-section__visual reveal reveal--delay product-part-top-right">
           <div className="media-frame">
-            <LazyLoopVideo
-              src={videoSrc}
-              poster={posterSrc}
-              title={`${title} product demonstration`}
-            />
+            {videoSrc ? (
+              <LazyLoopVideo src={videoSrc} poster={posterSrc} title={`${title} product demonstration`} />
+            ) : preview ? (
+              <div style={{ padding: "clamp(1.25rem, 4vw, 2.5rem)", minHeight: "180px", border: "1px solid rgba(128,128,128,.25)", borderRadius: "14px" }}>
+                <small>Illustrative example</small>
+                <h3 style={{ margin: "0.75rem 0" }}>{preview.title}</h3>
+                {preview.lines.map((line) => <p key={line} style={{ margin: "0.55rem 0" }}>{line}</p>)}
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

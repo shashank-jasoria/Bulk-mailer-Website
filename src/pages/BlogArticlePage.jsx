@@ -98,7 +98,7 @@ function useArticleMetadata(article) {
         image: [imageUrl],
         datePublished: article.publishedAt,
         dateModified: article.updatedAt ?? article.publishedAt,
-        author: { "@type": "Person", name: article.author },
+        author: { "@type": "Organization", name: article.author },
         publisher: { "@type": "Organization", name: "Pacemailer", url: siteUrl },
         mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
         inLanguage: "en",
@@ -126,7 +126,7 @@ function useArticleMetadata(article) {
     schemas.forEach((schema) => {
       const script = document.createElement("script");
       script.type = "application/ld+json";
-      script.dataset.pacemailerBlogSchema = "true";
+      script.dataset.PacemailerBlogSchema = "true";
       script.textContent = JSON.stringify(schema).replace(/</g, "\\u003c");
       document.head.appendChild(script);
       cleanups.push(() => script.remove());
@@ -453,11 +453,7 @@ export default function BlogArticlePage() {
             </details>
 
             <div className="relay-article-body">
-              {/* <p className="relay-article-intro">
-                {article.slug === "find-verify-linkedin-emails"
-                  ? "Finding the right contact information can make your outreach more effective. In this guide, we'll cover ways to research professional contacts, understand common email formats, verify addresses, and reach out responsibly."
-                  : article.description}
-              </p> */}
+              
 
               <p className="relay-article-intro">
                 {article.intro ?? article.description}
@@ -516,19 +512,7 @@ export default function BlogArticlePage() {
                 onSelect={setActiveSection}
               />
             </div>
-            {/* <div className="relay-article-sidebar-cta">
-              <span className="relay-article-sidebar-cta__icon">
-                <Mail size={22} aria-hidden="true" />
-              </span>
-              <h3>Make outreach simpler</h3>
-              <p>
-                Explore Pacemailer's tools for more organized, thoughtful email
-                outreach.
-              </p>
-              <Link to="/pricing">
-                Explore Pacemailer <ArrowRight size={16} />
-              </Link>
-            </div> */}
+            
           </aside>
         </div>
 

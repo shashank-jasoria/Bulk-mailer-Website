@@ -10,79 +10,9 @@ import {
 } from "lucide-react";
 import "../styles/BlogPage.css";
 
-const categories = [
-  "All Posts",
-  "Outreach Tips",
-  "Email Templates",
-  "LinkedIn",
-  "Product Updates",
-  "Productivity",
-];
+import { blogPosts as posts, trendingPosts } from "../data/blogArticles.js";
 
-const posts = [
-  {
-    id: 1,
-    category: "LinkedIn",
-    title: "How to Find and Verify Emails from LinkedIn",
-    description:
-      "A step-by-step guide to finding professional emails, common email formats, and how to verify them before outreach.",
-    date: "Sep 28, 2026",
-    readTime: "5 min read",
-    slug: "find-verify-linkedin-emails",
-  },
-  {
-    id: 2,
-    category: "Email Templates",
-    title: "10 Cold Email Templates That Actually Get Replies",
-    description:
-      "Ready-to-use templates for different use cases with tips on how to personalize them effectively.",
-    date: "Sep 24, 2026",
-    readTime: "7 min read",
-    slug: "cold-email-templates",
-  },
-  {
-    id: 3,
-    category: "Productivity",
-    title: "How to Build a Simple Outreach Workflow",
-    description:
-      "A practical workflow to find contacts, generate emails, personalize messages and follow up — all in one place.",
-    date: "Sep 20, 2026",
-    readTime: "6 min read",
-    slug: "simple-outreach-workflow",
-  },
-  {
-    id: 4,
-    category: "Outreach Tips",
-    title: "Common Company Email Formats (with Examples)",
-    description:
-      "A list of the most common email patterns used by companies and how to identify the right format quickly.",
-    date: "Sep 16, 2026",
-    readTime: "4 min read",
-    slug: "company-email-formats",
-  },
-  {
-    id: 5,
-    category: "Product Updates",
-    title: "Introducing Pacemailer: A New Way to Simplify Outreach",
-    description:
-      "Why we built Pacemailer, what problem it solves, and what's coming next.",
-    date: "Sep 12, 2026",
-    readTime: "3 min read",
-    slug: "introducing-pacemailer",
-  },
-  {
-    id: 6,
-    category: "LinkedIn",
-    title: "A Recruiter’s Guide to Effective Outreach",
-    description:
-      "Actionable tips for recruiters to find the right talent and start meaningful conversations.",
-    date: "Sep 8, 2026",
-    readTime: "6 min read",
-    slug: "recruiter-outreach-guide",
-  },
-];
-
-const trendingPosts = [posts[0], posts[1], posts[3]];
+const categories = ["All Posts", "Email Templates", "Productivity", "Product Updates"];
 
 export default function BlogPage() {
   const [activeCategory, setActiveCategory] = useState("All Posts");
@@ -135,12 +65,12 @@ export default function BlogPage() {
 
             <h1>
               Tips, guides and insights
-              <br className="desktop-break" /> for <span>better outreach</span>
+              <br className="desktop-break" /> for <span>better email</span>
             </h1>
 
             <p>
-              Practical guides, templates and strategies to help you find the
-              right people and start meaningful conversations.
+              Practical guides and templates to help you organize contacts and
+              write clearer professional emails.
             </p>
           </div>
 

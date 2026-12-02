@@ -1,3 +1,5 @@
+// RELEASE DRAFT: publish only after the application changes and data practices
+// described here have been implemented and verified. See README-WEBSITE-UPDATE.md.
 import { useEffect, useState } from "react";
 import {
   BarChart3,
@@ -12,9 +14,9 @@ import "../styles/PacemailerPrivacyPolicy.css";
 
 const POLICY_DETAILS = {
   effectiveDate: "October 12, 2026",
-  lastUpdated: "November 2, 2026",
+  lastUpdated: "December 1, 2026",
   legalName: "Shashank",
-  businessAddress: "Rajsthan, India",
+  businessAddress: "Rajasthan, India",
   contactEmail: "shashank@pacemailer.com",
 };
 
@@ -45,7 +47,7 @@ function usePrivacyMetadata() {
     const cleanups = [];
     const title = "Privacy Policy | Pacemailer";
     const description =
-      "Learn how Pacemailer handles personal information across its website, Chrome extension, connected email accounts, and outreach services.";
+      "Learn how Pacemailer handles personal information across its website, Chrome extension, connected email accounts, and email productivity services.";
     const siteUrl = (
       import.meta.env.VITE_SITE_URL || window.location.origin
     ).replace(/\/+$/, "");
@@ -276,12 +278,7 @@ export default function PacemailerPrivacyPolicy() {
 
             <PolicySection number={1} id="introduction" title="Introduction">
               <p>
-                Welcome to <strong>Pacemailer</strong>. Pacemailer
-                ("Pacemailer," "we," "our," or "us") is a productivity platform
-                that helps users discover professional contacts, manage prospect
-                information, generate email addresses, create personalized
-                outreach messages, connect email accounts, send emails, and
-                analyze outreach activity.
+                Welcome to <strong>Pacemailer</strong>. Pacemailer ("Pacemailer," "we," "our," or "us") is an email productivity platform for managing professional contacts, creating personalized text and HTML templates, connecting authorized email accounts, sending messages at the user's direction, and reviewing email activity.
               </p>
               <p>
                 This Privacy Policy applies to our website at{" "}
@@ -327,12 +324,12 @@ export default function PacemailerPrivacyPolicy() {
                   subscription information, and preferences.
                 </InfoCard>
                 <InfoCard icon={Users} title="Professional Contact Data">
-                  Names, companies, job titles, LinkedIn profile URLs,
-                  professional email addresses, and associated outreach records.
+                  Names, companies, job titles, manually supplied email addresses,
+                  and associated communication records.
                 </InfoCard>
                 <InfoCard icon={BarChart3} title="Usage Information">
                   Feature activity, requests, technical diagnostics, and email
-                  delivery or tracking information where applicable.
+                  sending status or tracking information where applicable.
                 </InfoCard>
               </div>
 
@@ -354,37 +351,15 @@ export default function PacemailerPrivacyPolicy() {
               </p>
 
               <h3>2.2 Professional contact information</h3>
-              <p>
-                Pacemailer allows users to collect and manage professional
-                information from LinkedIn profiles and manually entered
-                contacts. Depending on the available information and enabled
-                features, this can include:
-              </p>
-              <BulletList
-                items={[
-                  "Full name and professional position.",
-                  "Company name and company domain.",
-                  "LinkedIn profile URL and relevant professional information.",
-                  "Professional email addresses, including generated or inferred addresses.",
-                  "Email verification and delivery status.",
-                  "Contact creation and update timestamps.",
-                  "Email sending and engagement history.",
-                ]}
-              />
-              <p>
-                Email addresses generated from company email patterns may be
-                predictions and are not guaranteed to be accurate. Information
-                may come from profiles viewed by a user, information entered by
-                users, and records already available within the Services.
-              </p>
-              <p>
-                Contact information may be entered manually, obtained through
-                third-party sources, or generated from professional email
-                patterns. Saved email addresses associated with LinkedIn
-                profiles are contributed to Pacemailer's shared contact database
-                and may be visible to other authenticated users as described in
-                Section 6.
-              </p>
+              <p>Users manually provide contact details they are authorized to use. These may include:</p>
+              <BulletList items={[
+                "Name, professional position, and company name.",
+                "Recipient email address entered by the user.",
+                "Address validation results and sending status.",
+                "Contact creation and update timestamps.",
+                "Sending and supported engagement history."
+              ]} />
+              <p>Contact information is processed for the account holder's contact management and email communications. See Section 6 for our treatment of historical contact records.</p>
 
               <h3>2.3 Google and Microsoft account information</h3>
               <p>
@@ -395,12 +370,7 @@ export default function PacemailerPrivacyPolicy() {
                 using Pacemailer.
               </p>
               <p>
-                With your authorization, message metadata and, where necessary
-                for an enabled feature, message content may be processed to
-                determine delivery or failure status. Gmail permissions may
-                include sending access and read-only mailbox access. Read-only
-                access can permit access to mailbox messages and settings; it is
-                used only for the disclosed, authorized email-related features.
+                For Gmail, we request <code>https://www.googleapis.com/auth/gmail.send</code> to submit messages the user chooses to send, along with the account identity permissions needed for authentication. We process the message content, recipient, subject, attachments and sending response needed to carry out that request. Pacemailer does not use Gmail read-only access, read existing mailbox messages, monitor replies, or detect bounces through Gmail mailbox access. Sending status reflects the provider's submission response, not guaranteed delivery.
               </p>
               <p>
                 You can revoke Pacemailer's access in your Google or Microsoft
@@ -414,7 +384,7 @@ export default function PacemailerPrivacyPolicy() {
                   "Personalized templates and custom variables.",
                   "Uploaded attachments.",
                   "Sending schedules and queue information.",
-                  "Sending results, message identifiers, and delivery-related records.",
+                  "Sending results and message identifiers.",
                 ]}
               />
               <p>
@@ -423,11 +393,11 @@ export default function PacemailerPrivacyPolicy() {
                 stored using third-party cloud storage providers.
               </p>
 
-              <h3>2.5 Outreach and email tracking information</h3>
+              <h3>2.5 Email activity and tracking information</h3>
               <p>
                 When supported tracking features are enabled, we may process
                 send times, detected email opens, the time and number of
-                detected opens, bounce information, and technical information
+                detected opens, and technical information
                 associated with tracking requests, potentially including IP
                 addresses and browser or device information. Email-open tracking
                 may use a small image or similar technology in outgoing
@@ -456,31 +426,9 @@ export default function PacemailerPrivacyPolicy() {
               </p>
             </PolicySection>
 
-            <PolicySection
-              number={3}
-              id="chrome-extension"
-              title="How the Chrome Extension Accesses Information"
-            >
-              <p>
-                The Pacemailer Chrome extension supports professional contact
-                discovery and email outreach. On supported LinkedIn pages, it
-                may read relevant professional profile information displayed on
-                those pages to enable contact extraction, email generation, and
-                saving.
-              </p>
-              <p>
-                If you enable automatic contact saving, supported profile
-                information may be processed as you navigate LinkedIn profiles.
-                The extension may use browser permissions for LinkedIn access,
-                local storage, authentication, notifications, and communication
-                with our backend.
-              </p>
-              <p>
-                These permissions support the extension's disclosed
-                functionality. We do not use extension-collected browsing
-                information for unrelated behavioral advertising or sell it to
-                advertising data brokers.
-              </p>
+            <PolicySection number={3} id="chrome-extension" title="How the Chrome Extension Accesses Information">
+              <p>The Chrome extension provides an interface for managing manually supplied contacts, templates, settings and sending requests. It uses browser storage, authentication, notifications where enabled, and communication with our backend to provide those features.</p>
+              <p>The extension's data access must be limited to its disclosed functionality. We do not use browsing information for unrelated behavioral advertising or sell it to advertising data brokers.</p>
             </PolicySection>
 
             <PolicySection
@@ -492,13 +440,13 @@ export default function PacemailerPrivacyPolicy() {
               <BulletList
                 items={[
                   "Create, authenticate, and maintain user accounts.",
-                  "Extract, save, update, and organize professional contacts.",
-                  "Generate and validate possible professional email addresses.",
+                  "Save, update, and organize user-provided professional contacts.",
+                  "Validate user-provided email addresses on supported plans.",
                   "Maintain email templates, custom variables, and attachments.",
                   "Connect authorized email accounts and send messages at users' direction.",
                   "Queue and schedule outgoing emails.",
-                  "Track sending activity, delivery results, and supported engagement metrics.",
-                  "Generate dashboards and outreach analytics.",
+                  "Record sending activity, submission results, and supported engagement metrics.",
+                  "Generate dashboards and email activity analytics.",
                   "Manage subscriptions, billing records, and account limitations.",
                   "Detect fraud, investigate abuse, troubleshoot errors, and secure our Services.",
                   "Respond to support requests and comply with legal obligations.",
@@ -517,11 +465,7 @@ export default function PacemailerPrivacyPolicy() {
               title="Google API Data Usage and Limited Use Disclosure"
             >
               <p>
-                Pacemailer's Google integration enables user-authorized
-                authentication, email sending, and related mailbox
-                functionality. Google information is accessed only within the
-                permissions granted by users and used for features relevant to
-                the Pacemailer experience.
+                Pacemailer's Google integration supports account authentication and user-authorized Gmail sending. Google information is accessed only within the permissions granted by the user and used to provide the corresponding user-facing features. We use Gmail sending access only to submit emails through the connected account and record the resulting sending status.
               </p>
               <BulletList
                 items={[
@@ -570,87 +514,17 @@ export default function PacemailerPrivacyPolicy() {
               </p>
             </PolicySection>
 
-            <PolicySection
-              number={6}
-              id="professional-contact-data"
-              title="Professional Contact Data and Community Database"
-            >
-              <p>
-                Pacemailer maintains a community-powered contact database to
-                help users discover email addresses for professional networking
-                and job outreach.
-              </p>
-
-              <p>
-                When a user saves an email address associated with a LinkedIn
-                profile, whether entered manually or obtained through a
-                third-party source, that email address and related contact
-                information are automatically added to Pacemailer's shared
-                database. These addresses may include work or personal emails.
-              </p>
-
-              <p>
-                Other authenticated Pacemailer users visiting the same LinkedIn
-                profile can click the eye icon to view an available saved email
-                address. This includes email addresses marked Valid or
-                Unverified. Verification status does not guarantee accuracy or
-                deliverability.
-              </p>
-
-              <p>
-                Shared contact records may include names, companies,
-                professional positions, LinkedIn profile URLs, email addresses,
-                and verification statuses.
-              </p>
-
-              <p>
-                Private email templates, message content, passwords, OAuth
-                credentials, and connected mailbox contents are not included in
-                shared contact records. Google API data remains subject to
-                applicable Google data-use restrictions.
-              </p>
-
-              <p>
-                Individuals may contact Pacemailer to request access,
-                correction, or removal of their contact information, subject to
-                applicable law.
-              </p>
+            <PolicySection number={6} id="professional-contact-data" title="Professional Contact Data">
+              <p>Pacemailer is intended for managing contacts supplied by the account holder. Contact details are used to organize records, personalize messages, and support authorized correspondence. Users must have permission to use contact details for their intended purpose. Address validation is not evidence of consent.</p>
+              <p>Earlier versions of Pacemailer supported LinkedIn profile extraction, inferred email addresses and a community contact database. Historical records may contain names, company information, profile URLs, email addresses and validation results collected through those features. Any records retained during the transition must be handled under Section 11; they must not be used as a source of new recipients or made available for contact discovery by other users.</p>
+              <p>Individuals may request access, correction or removal of personal information by contacting us using the details in Section 18.</p>
             </PolicySection>
 
-            <PolicySection
-              number={7}
-              id="email-recipients-and-tracking"
-              title="Email Recipients and Tracking"
-            >
-              <p>
-                You may receive an email sent using Pacemailer even if you do
-                not have a Pacemailer account. In those cases, a sender may have
-                supplied or collected your professional contact information and
-                used our Services to prepare or send an email.
-              </p>
-              <p>
-                If the sender enables open tracking, the email may contain a
-                tracking resource that helps record a possible email open. This
-                information is used to provide engagement information to the
-                sender.
-              </p>
-              <p>
-                Recipients may contact the sender to request that outreach stop,
-                and may contact Pacemailer concerning personal information
-                processed through our Services. Senders are responsible for
-                complying with applicable email marketing, privacy, consent, and
-                unsubscribe requirements. Where tracking requires consent under
-                applicable law, the appropriate consent or legal authorization
-                must be obtained.
-              </p>
-              <p>
-                When reply tracking is enabled, Pacemailer may process
-                authorized email metadata and relevant message information to
-                identify replies to outreach emails sent through the Services.
-                Reply tracking information helps users monitor responses and
-                evaluate outreach performance. Reply content is not included in
-                the shared community contact database.
-              </p>
+            <PolicySection number={7} id="email-recipients-and-tracking" title="Email Recipients and Tracking">
+              <p>You may receive an email sent by a Pacemailer user without having a Pacemailer account. The sender supplies the recipient information, chooses the message content and initiates sending through their authorized email account.</p>
+              <p>Pacemailer prohibits spam and unsolicited commercial mail. Senders must obtain the recipient's permission for the intended communication, follow applicable privacy and email laws and provider policies, and respect requests to stop contacting recipients. Recipients can contact the sender or Pacemailer at <a href="mailto:shashank@pacemailer.com">shashank@pacemailer.com</a> about unwanted messages or their personal information.</p>
+              <p>If optional email-open tracking is enabled, an outgoing message may contain a small image or similar tracking resource. A request for that resource can provide an estimated open event, its time, and related technical information. These signals may be inaccurate because email clients can block, cache or automatically load images. Senders must obtain any permission required for tracking.</p>
+              <p>Pacemailer does not use Gmail mailbox access to check replies or detect bounces.</p>
             </PolicySection>
 
             <PolicySection
@@ -675,19 +549,12 @@ export default function PacemailerPrivacyPolicy() {
                   </>,
                   <>
                     <strong>Email providers:</strong> Google and Microsoft when
-                    users connect accounts or request authorized mailbox
-                    functionality.
+                    users connect accounts or request authorized email
+                    sending.
                   </>,
                   <>
                     <strong>Payment processors:</strong> External providers that
                     process subscription payments and transactions.
-                  </>,
-                  <>
-                    <strong>Other Pacemailer users:</strong> Email addresses and
-                    associated professional contact information saved to the
-                    community database are made available to other authenticated
-                    Pacemailer users viewing the same LinkedIn profiles, as
-                    described in Section 6.
                   </>,
                   <>
                     <strong>Legal and security disclosures:</strong> Where
@@ -754,10 +621,9 @@ export default function PacemailerPrivacyPolicy() {
               <p>
                 For professional contact data processed at an account holder's
                 direction, the account holder may determine the purpose and
-                means of outreach while Pacemailer provides related processing
+                means of correspondence while Pacemailer provides related processing
                 services. Pacemailer may independently determine certain
-                purposes for account management, security, and shared reference
-                data. Responsibilities depend on the activity and applicable
+                purposes for account management, security, and legal compliance. Responsibilities depend on the activity and applicable
                 law.
               </p>
             </PolicySection>
@@ -771,7 +637,7 @@ export default function PacemailerPrivacyPolicy() {
                 We retain information for as long as reasonably necessary to
                 provide the Services and fulfill the purposes described in this
                 policy. Account information, contacts, templates, attachments,
-                and outreach history may be retained while an account remains
+                and communication history may be retained while an account remains
                 active.
               </p>
               <p>
@@ -784,12 +650,7 @@ export default function PacemailerPrivacyPolicy() {
                 exceptions.
               </p>
               <p>
-                Shared professional contact records may be retained separately
-                from an individual user's saved contacts, where permitted by
-                applicable law. Deleting a privately saved contact or user
-                account may not automatically remove a shared contact record.
-                Individuals may request correction or deletion of shared records
-                through the contact information provided in this policy.
+                Historical contact records from discontinued discovery and sharing features may remain during migration, deletion and backup-retention processes, or where retention is legally required. We will not use such records for new prospect sourcing or cross-account contact sharing. Individuals can request correction or deletion using the contact details in this policy.
               </p>
             </PolicySection>
 
@@ -823,12 +684,7 @@ export default function PacemailerPrivacyPolicy() {
                 identity before responding.
               </p>
               <p>
-                If your email address or professional information appears in
-                Pacemailer's community database, you may request access,
-                correction, or removal by contacting shashank@pacemailer.com.
-                Please provide the relevant email address or LinkedIn profile
-                URL so we can identify the record. We may request reasonable
-                identity verification before processing your request.
+                If your personal information is held by Pacemailer, including in historical contact records, you may request access, correction or removal by contacting shashank@pacemailer.com. Please provide the relevant email address or other details necessary to identify the record. We may request reasonable identity verification before processing your request.
               </p>
             </PolicySection>
 
@@ -883,13 +739,12 @@ export default function PacemailerPrivacyPolicy() {
             >
               <p>
                 Pacemailer integrates with third-party platforms such as
-                LinkedIn, Google, and Microsoft. Your use of those platforms is
+                Google and Microsoft. Your use of those platforms is
                 also governed by their own terms and privacy policies.
               </p>
               <p>
                 Pacemailer is an independent service and is not affiliated with,
-                endorsed by, or officially sponsored by LinkedIn, Google, or
-                Microsoft.
+                endorsed by, or officially sponsored by Google or Microsoft.
               </p>
             </PolicySection>
 

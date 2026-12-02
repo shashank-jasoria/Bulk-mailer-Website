@@ -66,7 +66,7 @@ function BrowserIllustration() {
 
         <div className="browser-content">
           <div className="linkedin-title">
-            Linked<span>in</span>
+            Contact<span>s</span>
           </div>
 
           <div className="linkedin-divider" />
@@ -114,7 +114,7 @@ function BrowserIllustration() {
 
         <label>
           Email
-          <div className="relay-fake-input">alex.johnson@acme.com</div>
+          <div className="relay-fake-input">alex@example.com</div>
         </label>
 
         <div className="relay-save-button">Save Contact</div>
@@ -126,21 +126,17 @@ function BrowserIllustration() {
 
       <div className="browser-note">
         <p>
-          From
+          Your
           <br />
-          LinkedIn
+          contacts
           <br />
-          to your
-          <br />
-          outreach list
-          <br />
-          in seconds
+          organized
         </p>
         <div class="arrow">
           <div class="curve"></div>
           <div class="point"></div>
         </div>
-        {/* <span>↙</span> */}
+        
       </div>
     </div>
   );
@@ -152,9 +148,7 @@ export default function AboutUs() {
       <div className="about-page-decoration decoration-one" />
       <div className="about-page-decoration decoration-two" />
 
-      {/* =========================================
-          HERO
-      ========================================== */}
+      
       <section className="about-hero about-container">
         <div className="about-hero-content">
           <SectionTag>ABOUT US</SectionTag>
@@ -162,15 +156,14 @@ export default function AboutUs() {
           <h1>
             Making professional
             <br />
-            outreach simpler
+            email simpler
             <br />
             and more effective
           </h1>
 
           <p className="about-hero-description">
-            Pacemailer was built to help professionals save time, find the right
-            contacts, and send personalized emails that create real
-            opportunities.
+            Pacemailer was built to help professionals save time, organize
+            their contacts, and create personalized emails for everyday correspondence.
           </p>
 
           <div className="about-benefits">
@@ -193,8 +186,8 @@ export default function AboutUs() {
               </div>
 
               <div>
-                <strong>Reach the</strong>
-                <span>right people</span>
+                <strong>Organize</strong>
+                <span>your contacts</span>
               </div>
             </div>
 
@@ -206,8 +199,8 @@ export default function AboutUs() {
               </div>
 
               <div>
-                <strong>Create more</strong>
-                <span>opportunities</span>
+                <strong>Build better</strong>
+                <span>messages</span>
               </div>
             </div>
           </div>
@@ -216,49 +209,28 @@ export default function AboutUs() {
         <BrowserIllustration />
       </section>
 
-      {/* =========================================
-          STORY
-      ========================================== */}
+      
       <section className="about-story about-container">
         <SectionTag>OUR STORY</SectionTag>
 
         <h2>Built by a developer, for professionals</h2>
 
         <p>
-          After spending countless hours manually copying emails into Gmail,
-          guessing email formats, personalizing templates, and attaching
-          documents, I realized there had to be a better way. Most outreach
-          tools are built for sales teams and recruiters, often with expensive
-          subscriptions, and they can still make it surprisingly difficult to
-          add and manage individual unique contacts. So I built Pacemailer a
-          simple yet powerful browser extension that streamlines the entire
-          outreach process, from finding and generating emails to personalizing
-          and sending them.
+          Repeatedly typing the same email, formatting messages, and attaching
+          documents can take valuable time. Pacemailer brings manual contact
+          management, reusable text and HTML templates, and user-directed
+          sending into one browser extension for everyday professional email.
         </p>
-        {/* <p>
-          Most outreach tools are built for sales teams and recruiters, often
-          with expensive subscriptions, and they can still make it surprisingly
-          difficult to add and manage individual unique contacts.
-        </p>
-        <p>
-          So I built Pacemailer a simple yet powerful browser extension that
-          streamlines the entire outreach process, from finding and generating
-          emails to personalizing and sending them.
-        </p> */}
+        
       </section>
 
-      {/* =========================================
-          MISSION
-      ========================================== */}
+      
       <section className="about-mission about-container">
         <div className="mission-image-wrapper">
-          {/*
-            Replace the src below with your own image.
-            Example: /images/about-mission.jpg
-          */}
+          
           <img
             src="/about-img.png"
-            alt="Professional working on outreach"
+            alt="Professional working on email"
             className="mission-image"
           />
 
@@ -289,14 +261,12 @@ export default function AboutUs() {
           <p>
             We believe that the right conversation can open doors. Our mission
             is to give professionals, job seekers, and businesses the tools to
-            connect with the right people easily and efficiently.
+            organize their contacts and communicate clearly and responsibly.
           </p>
         </div>
       </section>
 
-      {/* =========================================
-          VALUES
-      ========================================== */}
+      
       <section className="about-values about-container">
         <div className="section-centered-heading">
           <SectionTag>OUR VALUES</SectionTag>
@@ -318,9 +288,7 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* =========================================
-          IMPACT
-      ========================================== */}
+      
       <section className="about-impact about-container">
         <div className="impact-copy">
           <SectionTag>OUR IMPACT</SectionTag>
@@ -332,8 +300,8 @@ export default function AboutUs() {
           </h2>
 
           <p>
-            From job seekers to recruiters and sales professionals, Pacemailer
-            is used by people around the world to create meaningful connections.
+            Pacemailer is designed for individuals who want to organize their
+            professional correspondence and spend less time on repetitive formatting.
           </p>
         </div>
 
@@ -371,9 +339,7 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* =========================================
-          CTA
-      ========================================== */}
+      
       <section className="about-cta">
         <div className="cta-decoration cta-decoration-left">
           <p>
@@ -382,13 +348,13 @@ export default function AboutUs() {
             More opportunities
             <br />A brighter future
           </p>
-          {/* <span>↘</span> */}
+          
         </div>
 
         <div className="about-cta-content">
           <SectionTag>OUR JOURNEY CONTINUES</SectionTag>
 
-          <h2>Let’s make outreach effortless</h2>
+          <h2>Let’s make email simpler</h2>
 
           <p>
             We're just getting started. Our goal is to keep improving Pacemailer
@@ -396,7 +362,7 @@ export default function AboutUs() {
           </p>
 
           <a
-            href="https://chromewebstore.google.com/detail/pacemailer-cold-email-job/kdloajdebioefnmcbeeajnaladffgpem"
+            href="https://chromewebstore.google.com/detail/kdloajdebioefnmcbeeajnaladffgpem"
             target="_blank"
             rel="noopener noreferrer"
             className="about-cta-button"
@@ -414,7 +380,7 @@ export default function AboutUs() {
             <br />
             of our journey!
           </p>
-          {/* <span>↙</span> */}
+          
         </div>
       </section>
     </main>

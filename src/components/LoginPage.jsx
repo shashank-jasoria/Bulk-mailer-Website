@@ -60,7 +60,7 @@ export default function LoginPage({ onGoogleLogin, onOutlookLogin }) {
         <div className="login-pattern" />
 
         <a
-          href="https://chromewebstore.google.com/detail/pacemailer-cold-email-job/kdloajdebioefnmcbeeajnaladffgpem"
+          href="https://chromewebstore.google.com/detail/kdloajdebioefnmcbeeajnaladffgpem"
           target="_blank"
           rel="noopener noreferrer"
           className="install-button"

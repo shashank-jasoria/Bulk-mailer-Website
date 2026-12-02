@@ -1,7 +1,7 @@
 /**
  * Local preview that mimics the extensionless HTML rewrites on Hostinger.
  * Run after `npm run build`: node scripts/preview-static.js
- * Navigate to http://127.0.0.1:4174/blog/find-verify-linkedin-emails
+ * Navigate to http://127.0.0.1:4174/blog/professional-email-templates
  * (Unlike `vite preview`, this actually serves the prerendered .html file.)
  */
 import { createServer } from "node:http";

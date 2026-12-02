@@ -4,7 +4,7 @@ export default function PremiumSection() {
   const benefits = [
     'Verify emails before sending',
     'Use more templates and custom variables',
-    'Attach files to reusable outreach templates',
+    'Attach files to reusable email templates',
     'Unlock richer analytics and open tracking on Pro',
   ];
 
@@ -13,7 +13,7 @@ export default function PremiumSection() {
       <div className="container premium-panel reveal">
         <div className="premium-panel__content">
           <p className="section-kicker section-kicker--light">Core + Pro</p>
-          <h2>More control when your outreach gets serious.</h2>
+          <h2>More control when you need more email tools.</h2>
           <p>
             Keep the free workflow simple, then unlock higher limits and deeper tooling when you need
             verification, richer personalization, attachments, and analytics.

@@ -243,7 +243,7 @@ async function setArticleMetadata(page, article) {
         dateModified: post.updatedAt ?? post.publishedAt,
 
         author: {
-          "@type": "Person",
+          "@type": "Organization",
           name: post.author,
         },
 
@@ -450,47 +450,13 @@ try {
               `Browser errors: ${JSON.stringify(browserErrors.slice(0, 5))}`,
           );
         }
+
+        // Generate article metadata directly
+        // from blogArticles.js.
         await setArticleMetadata(page, entry.article);
       } else {
+        // Generate standard page metadata.
         await setStaticMetadata(page, entry);
-      }
-      
-      if (entry.path === "/") {
-        await page.evaluate((baseUrl) => {
-          const schemas = {
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "WebSite",
-                "@id": `${baseUrl}/#website`,
-                name: "PaceMailer",
-                alternateName: ["Pacemailer", "pacemailer.com"],
-                url: `${baseUrl}/`,
-                publisher: {
-                  "@id": `${baseUrl}/#organization`,
-                },
-              },
-              {
-                "@type": "Organization",
-                "@id": `${baseUrl}/#organization`,
-                name: "PaceMailer",
-                url: `${baseUrl}/`,
-                description:
-                  "PaceMailer is a Chrome extension for email discovery, verification, cold email and personalized professional outreach.",
-              },
-            ],
-          };
-
-          const script = document.createElement("script");
-
-          script.type = "application/ld+json";
-          script.id = "pacemailer-brand-schema";
-          script.textContent = JSON.stringify(schemas);
-
-          document.getElementById("pacemailer-brand-schema")?.remove();
-
-          document.head.appendChild(script);
-        }, siteUrl);
       }
 
       // Validate before saving.

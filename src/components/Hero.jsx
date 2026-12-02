@@ -1,5 +1,4 @@
 import HomeSvg from "./HomeSvg.jsx";
-import MediaPlaceholder from "./MediaPlaceholder.jsx";
 import { useOutletContext } from "react-router-dom";
 
 export default function Hero({ site }) {
@@ -13,20 +12,19 @@ export default function Hero({ site }) {
         <div className="hero__copy reveal">
           <div className="eyebrow">
             <span className="eyebrow__dot" />
-            Browser extension + outreach workspace
+            Browser extension + email workspace
           </div>
           <h1>
-            Cold Email Outreach Made Easier with <span>PaceMailer</span>
+            Personalized emails made <span>simple</span>
           </h1>
           <p className="hero__lead">
-            PaceMailer is a Chrome extension that helps job seekers, recruiters
-            and sales professionals save emails, manage contacts and send
-            personalized cold emails using reusable templates.
+            Create beautiful text and HTML emails, organize your professional contacts,
+            and send personalized messages through your connected email account.
           </p>
           <div className="hero__actions">
             <a
               className="button button--primary button--large"
-              href="https://chromewebstore.google.com/detail/pacemailer-cold-email-job/kdloajdebioefnmcbeeajnaladffgpem?authuser=0&hl=en"
+              href="https://chromewebstore.google.com/detail/kdloajdebioefnmcbeeajnaladffgpem?authuser=0&hl=en"
             >
               Add to Chrome <span aria-hidden="true">→</span>
             </a>
@@ -35,71 +33,31 @@ export default function Hero({ site }) {
             </a>
           </div>
           <p className="hero__microcopy">
-            Built for sales, recruiting, business development, lead generation,
-            and networking.
+            Built for everyday professional correspondence, requested information,
+            and meaningful follow-ups. Send only with recipient permission.
           </p>
         </div>
         <HomeSvg panelTheme={darkMode ? "dark" : "light"} />
-        {/* <div className="hero__visual reveal reveal--delay">
-          <div className="browser-shell">
-            <div className="browser-shell__top">
-              <span />
-              <span />
-              <span />
-              <div className="browser-shell__address" />
-            </div>
-            <MediaPlaceholder className="hero-media-slot" aspect="hero" />
-          </div>
-          <div className="floating-card floating-card--left">
-            <span className="floating-card__icon">✓</span>
-            <span>
-              <strong>Contact saved</strong>
-              <small>Ready for outreach</small>
-            </span>
-          </div>
-          <div className="floating-card floating-card--right">
-            <span className="floating-card__icon floating-card__icon--accent">
-              @
-            </span>
-            <span>
-              <strong>Email verified</strong>
-              <small>Before you hit send</small>
-            </span>
-          </div>
-        </div> */}
+        
       </div>
       <div className="container reveal">
-        <div class="tutorial-container">
-          <a
-            href="https://www.youtube.com/watch?v=P09A32zI-Fk"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="watch-tutorial tutorial-button-box"
-          >
-            <span>Watch Tutorial</span>
+        {/* Add the new tutorial link after recording the updated production workflow. */}
 
-            <svg class="youtube-icon" viewBox="0 0 24 18" aria-hidden="true">
-              <rect x="1" y="2" width="22" height="14" rx="4" fill="#FF0000" />
-              <path d="M10 6 L16 9 L10 12 Z" fill="#FFFFFF" />
-            </svg>
-          </a>
-        </div>
-
-        <div className=" benefit-strip ">
+        <div className="benefit-strip">
           <article>
             <span className="benefit-strip__index">01</span>
-            <strong>Capture faster</strong>
-            <p>Save the prospect while the context is still in front of you.</p>
+            <strong>Organize contacts</strong>
+            <p>Add and manage contacts using details they have provided or authorized you to use.</p>
           </article>
           <article>
             <span className="benefit-strip__index">02</span>
-            <strong>Send smarter</strong>
-            <p>Verify addresses and reuse personalized templates.</p>
+            <strong>Personalize messages</strong>
+            <p>Reuse text or HTML templates and personalize them for each recipient.</p>
           </article>
           <article>
             <span className="benefit-strip__index">03</span>
             <strong>Stay organized</strong>
-            <p>Manage contacts, activity, and outreach from one account.</p>
+            <p>Review your contacts, sent emails, and activity in one place.</p>
           </article>
         </div>
       </div>

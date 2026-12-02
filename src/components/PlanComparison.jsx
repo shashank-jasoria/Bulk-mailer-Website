@@ -150,7 +150,7 @@ const features = [
     },
     pro: {
       type: "yes",
-      text: "Can see who opened the mail",
+      text: "Estimated email-open activity",
     },
   },
 ];
@@ -262,7 +262,7 @@ export default function PlanComparison({ regionalPricing, pricingRegion }) {
 
           <p>
             See what’s included in each plan and choose the best fit for your
-            outreach needs.
+            email productivity needs.
           </p>
         </header>
 

@@ -1,3 +1,5 @@
+// RELEASE DRAFT: publish only after the application changes and data practices
+// described here have been implemented and verified. See README-WEBSITE-UPDATE.md.
 import { useEffect, useState } from "react";
 import {
   Home,
@@ -19,7 +21,7 @@ import "../styles/PacemailerPrivacyPolicy.css";
 
 const TERMS_DETAILS = {
   effectiveDate: "October 12, 2026",
-  lastUpdated: "October 12, 2026",
+  lastUpdated: "December 1, 2026",
   legalName: "Shashank",
   businessAddress: "Rajsthan, India",
   contactEmail: "shashank@pacemailer.com",
@@ -61,11 +63,11 @@ function useTermsMetadata() {
     const cleanups = [];
     const title = "Terms of Service | Pacemailer";
     const description =
-      "Read Pacemailer's Terms of Service covering the Chrome extension, professional contact discovery, email outreach, connected accounts, subscriptions, and usage rules.";
+      "Read Pacemailer's Terms of Service covering the Chrome extension, contact management, email productivity, connected accounts, subscriptions, and usage rules.";
     const siteUrl = (
       import.meta.env.VITE_SITE_URL || window.location.origin
     ).replace(/\/+$/, "");
-    const pageUrl = `${siteUrl}/terms-of-service`;
+    const pageUrl = `${siteUrl}/terms`;
 
     document.title = title;
 
@@ -286,7 +288,7 @@ export default function PacemailerTermsOfService() {
               <p className="pm-privacy__lede">
                 These Terms of Service govern your use of Pacemailer's website,
                 Chrome extension, connected email accounts, professional contact
-                tools, and email outreach services. Please read them carefully
+                tools, and email productivity services. Please read them carefully
                 before using Pacemailer.
               </p>
             </header>
@@ -325,11 +327,7 @@ export default function PacemailerTermsOfService() {
               </p>
               <h3>1.2 Business and professional use</h3>
               <p>
-                Pacemailer is designed primarily for professional productivity,
-                business development, recruiting, networking, sales prospecting,
-                and email outreach. You agree to use the Services only for
-                lawful purposes and in compliance with applicable laws and
-                regulations.
+                Pacemailer is designed for professional email productivity, including requested information, project communications, and follow-ups. You agree to use the Services only for lawful purposes, with recipient permission for the intended communication, and in compliance with applicable laws and provider policies.
               </p>
               <h3>1.3 Organizational accounts</h3>
               <p>
@@ -349,21 +347,17 @@ export default function PacemailerTermsOfService() {
               title="Description of Services"
             >
               <p>
-                Pacemailer provides tools designed to simplify professional
-                contact discovery, contact management, and personalized email
-                outreach. Available functionality depends on your subscription
-                plan, enabled features, connected accounts, and service
-                availability.
+                Pacemailer provides contact management, reusable text and HTML email templates, and user-directed email sending. Available functionality depends on your subscription plan, enabled features, connected accounts, and service availability.
               </p>
               <div
                 className="pm-privacy__info-card"
                 aria-label="Summary of service responsibilities"
               >
                 <InfoCard icon={UserRound} title="Account & Contacts">
-                  Manage professional contact information, email patterns,
+                  Manage manually provided professional contact information,
                   personalized templates, and connected accounts.
                 </InfoCard>
-                <InfoCard icon={Mail} title="Email Outreach">
+                <InfoCard icon={Mail} title="Email Productivity">
                   Prepare, queue, and send messages using your authorized email
                   accounts and available plan allowances.
                 </InfoCard>
@@ -375,16 +369,15 @@ export default function PacemailerTermsOfService() {
               <p>Depending on availability, the Services may include:</p>
               <BulletList
                 items={[
-                  "Extracting professional information from supported LinkedIn profile pages.",
-                  "Generating probable professional email addresses using names, company information, and email patterns.",
+                  "Manually entering contact information you are authorized to use.",
                   "Verifying or estimating the validity of professional email addresses.",
                   "Saving, organizing, searching, and managing professional contacts.",
                   "Creating email templates, personalized messages, and reusable variables.",
                   "Uploading attachments for use in supported email workflows.",
                   "Connecting supported email accounts through authorized integrations.",
                   "Preparing, queueing, and sending emails through connected accounts.",
-                  "Monitoring sending activity, delivery-related information, and supported engagement metrics.",
-                  "Displaying contacts, outreach history, and analytics through the dashboard.",
+                  "Monitoring sending activity, sending results, and supported engagement metrics.",
+                  "Displaying contacts, communication history, and analytics through the dashboard.",
                   "Managing account settings, subscriptions, and usage limits.",
                 ]}
               />
@@ -443,25 +436,11 @@ export default function PacemailerTermsOfService() {
               title="Chrome Extension and Third-Party Platforms"
             >
               <h3>4.1 Chrome extension functionality</h3>
-              <p>
-                Pacemailer's Chrome extension helps users work with professional
-                profile information while browsing supported websites, including
-                LinkedIn. Depending on enabled settings, the extension may
-                access information displayed on supported profile pages, such as
-                names, companies, professional positions, profile URLs, and
-                other relevant professional details.
-              </p>
-              <p>
-                Certain features, including automatic contact saving, may
-                process supported profile information as you navigate between
-                profiles. You are responsible for configuring the extension
-                appropriately and using these features only when you have a
-                lawful basis and any necessary authorization.
-              </p>
+              <p>Pacemailer's Chrome extension supports manual contact management, email templates, authorized account connections and user-directed sending. You may use only contact details you are authorized to process and must respect recipients' preferences.</p>
               <h3>4.2 Third-party terms</h3>
               <p>
                 Pacemailer integrates with or operates alongside third-party
-                platforms, including LinkedIn, Google, and Microsoft. Your use
+                platforms, including Google and Microsoft. Your use
                 of those platforms remains subject to their respective terms of
                 service, privacy policies, access restrictions, and
                 acceptable-use requirements.
@@ -481,7 +460,7 @@ export default function PacemailerTermsOfService() {
                 </div>
                 <p>
                   Your right to use Pacemailer does not replace or override any
-                  restrictions imposed by LinkedIn, Google, Microsoft, or
+                  restrictions imposed by Google, Microsoft, or
                   another third-party platform.
                 </p>
               </div>
@@ -489,7 +468,7 @@ export default function PacemailerTermsOfService() {
               <p>
                 Pacemailer is an independent software service and is not
                 affiliated with, endorsed by, sponsored by, or officially
-                associated with LinkedIn, Google, or Microsoft. References to
+                associated with Google or Microsoft. References to
                 third-party companies, trademarks, or products are provided
                 solely to identify supported services or integrations.
               </p>
@@ -497,8 +476,7 @@ export default function PacemailerTermsOfService() {
               <p>
                 Third-party platforms may modify their websites, APIs,
                 permissions, security requirements, or access policies. Such
-                changes may affect Pacemailer's ability to extract information,
-                connect accounts, verify information, send messages, or provide
+                changes may affect Pacemailer's ability to connect accounts, verify information, send messages, or provide
                 other functionality. We do not guarantee continued compatibility
                 with any particular third-party platform.
               </p>
@@ -507,45 +485,12 @@ export default function PacemailerTermsOfService() {
             <TermsSection
               number={5}
               id="professional-contact-data"
-              title="Professional Contact Information and Email Generation"
+              title="Professional Contact Information"
             >
               <h3>5.1 Contact information</h3>
-              <p>
-                Pacemailer allows users to collect, enter, generate, organize,
-                and manage professional contact information, which may include
-                names, job titles, company names, professional email addresses,
-                profile URLs, and associated outreach records.
-              </p>
-              <p>
-                You are responsible for ensuring that your collection, storage,
-                and use of this information is lawful and respects the rights of
-                the individuals concerned. The availability of information on a
-                publicly accessible profile does not automatically establish
-                permission to use it for every purpose.
-              </p>
-              <h3>5.2 Generated email addresses</h3>
-              <p>
-                Pacemailer may generate probable professional email addresses
-                based on company domains, known or inferred email patterns, and
-                available contact information.
-              </p>
-              <div className="pm-privacy__callout pm-privacy__callout--subtle">
-                <div className="pm-privacy__callout-title">
-                  Accuracy of generated addresses
-                </div>
-                <p>
-                  Generated email addresses are predictions and are not
-                  guaranteed to be correct, active, associated with the intended
-                  individual, or appropriate for outreach.
-                </p>
-              </div>
-              <p>
-                You should review generated information before relying on it.
-                Pacemailer is not responsible for consequences arising solely
-                from your reliance on inaccurate, incomplete, outdated, or
-                incorrectly inferred contact information, except where liability
-                cannot legally be excluded.
-              </p>
+              <p>Pacemailer allows users to manually enter and manage contact information, such as names, job titles, companies, email addresses and associated communication records. You must have permission to use the information for the intended purpose.</p>
+              <h3>5.2 Recipient permission</h3>
+              <p>A publicly available address, a business relationship, or a technically valid email address does not by itself establish consent to commercial messages. You must not use Pacemailer to source new prospects, infer addresses, distribute contact lists, or send unsolicited commercial messages.</p>
               <h3>5.3 Email verification</h3>
               <p>
                 Where email verification is available, Pacemailer may classify
@@ -570,7 +515,7 @@ export default function PacemailerTermsOfService() {
               <h3>5.4 Contact accuracy</h3>
               <p>
                 We do not guarantee that professional contact information,
-                company email patterns, employment details, or verification
+                employment details, or verification
                 results will always be accurate or current. Users should
                 independently review information where accuracy is important.
               </p>
@@ -590,10 +535,7 @@ export default function PacemailerTermsOfService() {
                 approve to provide the relevant email-related features.
               </p>
               <p>
-                Depending on the permissions requested and approved, these
-                features may involve sending messages and processing relevant
-                mailbox or message information as described in our{" "}
-                <a href="/privacy-policy">Privacy Policy</a>.
+                For Gmail, the requested sending permission allows Pacemailer to submit email messages at your direction. Gmail mailbox reading, reply checking and bounce detection through mailbox access are not part of this integration. See our <a href="/privacy-policy">Privacy Policy</a> for details.
               </p>
               <h3>6.2 Your responsibility</h3>
               <p>
@@ -608,9 +550,8 @@ export default function PacemailerTermsOfService() {
                 You may revoke Pacemailer's access through your Google or
                 Microsoft account settings or through any available
                 disconnection functionality within Pacemailer. Revoking access
-                may prevent sending, verification-related workflows, status
-                synchronization, or other features that depend on the
-                connection. Previously created outreach records may remain
+                may prevent sending or other features that depend on the
+                connection. Previously created communication records may remain
                 subject to the retention provisions described in our Privacy
                 Policy.
               </p>
@@ -632,12 +573,7 @@ export default function PacemailerTermsOfService() {
             >
               <h3>7.1 User-directed sending</h3>
               <p>
-                Pacemailer provides tools for preparing and sending emails at
-                the direction of account holders. You are responsible for the
-                recipients you select, the content you send, and the purposes of
-                your outreach. Pacemailer does not independently authorize you
-                to contact any individual merely because their information is
-                available through the Services.
+                Pacemailer provides tools for preparing and sending emails at the direction of account holders. You are responsible for the recipients you select, the content you send, and the purposes of your communications. You must obtain permission for the intended communication before sending. Pacemailer does not authorize unsolicited commercial messages.
               </p>
               <h3>7.2 Compliance with email laws</h3>
               <p>
@@ -648,10 +584,11 @@ export default function PacemailerTermsOfService() {
                 processing, sender identification, commercial message
                 disclosures, and opt-out mechanisms.
               </p>
-              <p>Where required, you must:</p>
+              <p>When using Gmail, you must also comply with the <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy#appropriate-access" target="_blank" rel="noopener noreferrer">Google Workspace API User Data and Developer Policy</a> and the <a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener noreferrer">Email sender guidelines</a>.</p>
+              <p>In addition, you must:</p>
               <BulletList
                 items={[
-                  "Obtain valid consent or establish another appropriate legal basis before sending messages.",
+                  "Obtain valid recipient consent for the intended communication before sending messages; do not rely on address availability or technical validation as permission.",
                   "Accurately identify yourself or the organization responsible for the message.",
                   "Use accurate sender information and non-deceptive subject lines.",
                   "Include any legally required business contact information or physical mailing address.",
@@ -661,9 +598,7 @@ export default function PacemailerTermsOfService() {
                 ]}
               />
               <p>
-                You must not use Pacemailer to send unlawful unsolicited
-                communications, deceptive messages, phishing attempts, or
-                abusive outreach.
+                You must not use Pacemailer to send spam, unsolicited commercial emails, deceptive messages, phishing attempts, or other abusive communications, even where local laws would otherwise allow unsolicited commercial email.
               </p>
               <h3>7.3 Recipient complaints</h3>
               <p>
@@ -684,15 +619,8 @@ export default function PacemailerTermsOfService() {
                 server behavior, or other circumstances outside our reasonable
                 control.
               </p>
-              <h3>7.5 Bulk sending</h3>
-              <p>
-                Where bulk sending is supported, Pacemailer may process only the
-                number of messages permitted by your remaining quota or
-                applicable system restrictions. Requests exceeding available
-                limits may be partially processed, with remaining messages
-                excluded or rejected. You are responsible for reviewing
-                recipient selections, message content, and sending results.
-              </p>
+              <h3>7.5 Responsible sending</h3>
+              <p>Daily plan limits are maximum usage allowances, not permission to contact recipients. Review the recipient and message content before sending. Do not use repeated requests, automated actions, multiple accounts, or other methods to circumvent provider restrictions or abuse protections.</p>
             </TermsSection>
 
             <TermsSection
@@ -703,7 +631,7 @@ export default function PacemailerTermsOfService() {
               <h3>8.1 Tracking functionality</h3>
               <p>
                 Certain subscription plans may provide email-open tracking,
-                engagement information, and outreach analytics. When enabled,
+                engagement information, and email activity analytics. When enabled,
                 tracking may use resources embedded in outgoing messages to
                 detect possible email-open events.
               </p>
@@ -755,18 +683,18 @@ export default function PacemailerTermsOfService() {
               <h3>9.1 Spam and deceptive communications</h3>
               <BulletList
                 items={[
-                  "Sending spam or messages prohibited by applicable law.",
+                  "Sending spam, unsolicited commercial mail, or messages prohibited by applicable law.",
                   "Sending phishing emails, fraudulent offers, or misleading communications.",
                   "Impersonating individuals, businesses, or organizations.",
                   "Using deceptive sender information or subject lines.",
-                  "Continuing outreach to recipients whose applicable opt-out requests must be honored.",
+                  "Continuing to contact recipients who have withdrawn permission or asked to stop receiving messages.",
                   "Using the Services to facilitate scams or other unlawful activities.",
                 ]}
               />
               <h3>9.2 Unauthorized data collection</h3>
               <BulletList
                 items={[
-                  "Collecting information without a lawful basis or required authorization.",
+                  "Collecting information without a lawful basis or required authorization, including unauthorized prospect sourcing and address inference.",
                   "Accessing restricted, private, or protected information without permission.",
                   "Circumventing third-party website restrictions or security controls.",
                   "Collecting sensitive personal information where such collection is unauthorized or unnecessary for the legitimate purpose.",
@@ -969,33 +897,16 @@ export default function PacemailerTermsOfService() {
                 contact records, templates, and messages do not violate
                 applicable laws or third-party rights.
               </p>
-              <h3>12.4 Professional reference information</h3>
-              <p>
-                As explained in our Privacy Policy, Pacemailer may maintain
-                reference records concerning professional contacts, companies,
-                domains, company email patterns, and verification information.
-                Certain professional reference information may be used across
-                authorized accounts where such functionality is enabled and
-                permitted by applicable law and relevant platform policies.
-              </p>
-              <p>
-                This does not authorize unrestricted sharing of private account
-                information. Connected mailbox contents, account passwords,
-                OAuth credentials, and private email templates are not intended
-                to form part of shared professional reference records.
-                Information obtained through Google APIs or Chrome extension
-                permissions remains subject to the applicable platform
-                restrictions.
-              </p>
+              <h3>12.4 Professional contact information</h3>
+              <p>Contact information is supplied by account holders for their own authorized correspondence. Users must not use the Services to distribute shared prospect lists or to source recipients without permission. Historical contact records are subject to the retention and transition provisions of our Privacy Policy. Google API data remains subject to the applicable platform restrictions.</p>
               <h3>12.5 Data deletion and retention</h3>
               <p>
                 Account information, contact records, templates, attachments,
-                and outreach history may be retained while an account is active.
+                and communication history may be retained while an account is active.
                 Following account deletion or termination, information will be
                 handled in accordance with our Privacy Policy, including
                 applicable retention obligations, backup cycles, lawful
-                exceptions, and separately maintained professional reference
-                records where permitted.
+                exceptions, and any historical data retention disclosed in the Privacy Policy.
               </p>
             </TermsSection>
 
@@ -1158,9 +1069,8 @@ export default function PacemailerTermsOfService() {
               <BulletList
                 items={[
                   "The Services will always be uninterrupted, secure, or error-free.",
-                  "LinkedIn or other third-party integrations will remain available.",
+                  "Third-party email integrations will remain available.",
                   "Extracted professional contact information will always be accurate.",
-                  "Generated professional email addresses will be correct or deliverable.",
                   "Email verification results will always be reliable.",
                   "Emails will reach their intended recipients or avoid spam filters.",
                   "Email-open tracking will accurately reflect recipient behavior.",

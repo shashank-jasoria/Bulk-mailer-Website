@@ -1,27 +1,10 @@
+/** Metadata shared by the React app and prerender script. */
 export const PUBLIC_PAGE_SEO = {
-  "/": {
-    title: "PaceMailer | Cold Email & LinkedIn Email Finder",
-    description:
-      "PaceMailer is a Chrome extension for cold email outreach, LinkedIn prospecting, email discovery, verification and personalized job outreach.",
-  },
-  "/about": {
-    title: "About Pacemailer | Email Outreach Tools",
-    description:
-      "Learn about Pacemailer and its tools for finding professional contacts and managing personalized email outreach.",
-  },
-  "/pricing": {
-    title: "Pacemailer Pricing | Choose Your Outreach Plan",
-    description:
-      "Explore Pacemailer plans for email discovery, verification, contact management, and outreach tools.",
-  },
-  "/contact": {
-    title: "Contact Pacemailer | Questions and Support",
-    description:
-      "Contact the Pacemailer team with questions about the Chrome extension, email outreach tools, or your account.",
-  },
-  "/blog": {
-    title: "Pacemailer Blog | LinkedIn Prospecting and Email Outreach Guides",
-    description:
-      "Practical tutorials on LinkedIn prospecting, professional email discovery, verification, and personalized outreach.",
-  },
+  "/": { title: "Pacemailer | Personalized Email Templates & Contact Management", description: "Create text and HTML email templates, organize professional contacts, and send personalized messages through your connected email account." },
+  "/about": { title: "About Pacemailer | Email Productivity", description: "Learn how Pacemailer helps individuals organize contacts and simplify professional correspondence." },
+  "/pricing": { title: "Pacemailer Pricing | Choose Your Email Productivity Plan", description: "Compare plans for reusable templates, contact management, address validation, and email activity insights." },
+  "/contact": { title: "Contact Pacemailer | Questions and Support", description: "Contact the Pacemailer team for help with the extension, email templates, or your account." },
+  "/privacy-policy": { title: "Privacy Policy | Pacemailer", description: "Learn how Pacemailer processes account information, contact information, connected email data, and email activity." },
+  "/terms": { title: "Terms of Service | Pacemailer", description: "Read the terms for using Pacemailer, including recipient permission, connected accounts, and responsible sending." },
+  "/blog": { title: "Pacemailer Blog | Email Productivity & Template Guides", description: "Practical guides to professional email correspondence, reusable templates, and responsible contact management." },
 };

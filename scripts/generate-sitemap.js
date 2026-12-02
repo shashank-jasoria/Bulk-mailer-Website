@@ -76,6 +76,8 @@ const pages = [
   { path: "/about" },
   { path: "/pricing" },
   { path: "/contact" },
+  { path: "/privacy-policy" },
+  { path: "/terms" },
   { path: "/blog", lastmod: mostRecentArticleDate },
   ...articles.map((post) => ({
     path: `/blog/${encodeURIComponent(post.slug)}`,
