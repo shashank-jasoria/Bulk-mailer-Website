@@ -93,7 +93,8 @@ const productSections = [
       {
         icon: Send,
         title: "Your email account",
-        description: "Initiate each email individually using your connected Gmail or Microsoft account.",
+        description:
+          "Initiate each email individually using your connected Gmail or Microsoft account.",
       },
       {
         icon: MailCheck,
@@ -152,10 +153,10 @@ const productSections = [
 ];
 
 const productVideos = [
-  "/Website-Save-v2.mp4",
-  "/Website-Template-v2.mp4",
-  "/Website-mail-v2.mp4",
-  "/Website-Dashboard-v2.mp4",
+  "/Website-Save-v3.mp4",
+  "/Website-Template-v3.mp4",
+  "/Website-mail-v3.mp4",
+  "/Website-Dashboard-v3.mp4",
 ];
 
 export default function ProductOptions() {
@@ -167,8 +168,8 @@ export default function ProductOptions() {
           <h2>One workspace for your professional correspondence.</h2>
           <p>
             Manually add your contacts, prepare personalized emails, send each
-            message individually through your connected account, and review
-            your email activity in one place.
+            message individually through your connected account, and review your
+            email activity in one place.
           </p>
         </div>
 
