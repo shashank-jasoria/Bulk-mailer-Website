@@ -1,5 +1,5 @@
-// RELEASE DRAFT: publish only after the application changes and data practices
-// described here have been implemented and verified. See README-WEBSITE-UPDATE.md.
+// Release note: confirm no legacy prospect records remain in production, test data,
+// caches, exports or backups before publishing this policy.
 import { useEffect, useState } from "react";
 import {
   BarChart3,
@@ -14,7 +14,7 @@ import "../styles/PacemailerPrivacyPolicy.css";
 
 const POLICY_DETAILS = {
   effectiveDate: "October 12, 2026",
-  lastUpdated: "December 1, 2026",
+  lastUpdated: "December 4, 2026",
   legalName: "Shashank",
   businessAddress: "Rajasthan, India",
   contactEmail: "shashank@pacemailer.com",
@@ -278,7 +278,7 @@ export default function PacemailerPrivacyPolicy() {
 
             <PolicySection number={1} id="introduction" title="Introduction">
               <p>
-                Welcome to <strong>Pacemailer</strong>. Pacemailer ("Pacemailer," "we," "our," or "us") is an email productivity platform for managing professional contacts, creating personalized text and HTML templates, connecting authorized email accounts, sending messages at the user's direction, and reviewing email activity.
+                Welcome to <strong>Pacemailer</strong>. Pacemailer ("Pacemailer," "we," "our," or "us") is an email productivity platform for managing professional contacts, creating personalized text and HTML templates, connecting authorized email accounts, sending individual professional messages at the user's direction, and reviewing email activity.
               </p>
               <p>
                 This Privacy Policy applies to our website at{" "}
@@ -359,7 +359,7 @@ export default function PacemailerPrivacyPolicy() {
                 "Contact creation and update timestamps.",
                 "Sending and supported engagement history."
               ]} />
-              <p>Contact information is processed for the account holder's contact management and email communications. See Section 6 for our treatment of historical contact records.</p>
+              <p>Contact information is processed for the account holder's contact management and email communications. See Section 6 for our contact information practices.</p>
 
               <h3>2.3 Google and Microsoft account information</h3>
               <p>
@@ -509,20 +509,20 @@ export default function PacemailerPrivacyPolicy() {
                 You may disconnect your Google account or revoke Pacemailer's
                 permissions in your Google account security settings. Revoking
                 access prevents further authorized API access, although
-                previously created historical records may remain subject to this
-                policy's retention provisions.
+                account information and permitted communication records remain subject
+                to this policy's retention provisions.
               </p>
             </PolicySection>
 
             <PolicySection number={6} id="professional-contact-data" title="Professional Contact Data">
-              <p>Pacemailer is intended for managing contacts supplied by the account holder. Contact details are used to organize records, personalize messages, and support authorized correspondence. Users must have permission to use contact details for their intended purpose. Address validation is not evidence of consent.</p>
-              <p>Earlier versions of Pacemailer supported LinkedIn profile extraction, inferred email addresses and a community contact database. Historical records may contain names, company information, profile URLs, email addresses and validation results collected through those features. Any records retained during the transition must be handled under Section 11; they must not be used as a source of new recipients or made available for contact discovery by other users.</p>
+              <p>Pacemailer is intended for managing contact details manually supplied by the account holder for individual professional correspondence. Contact details are used to organize records, personalize messages, and support authorized correspondence. Users must obtain recipient permission for the intended communication, or use details shared by the recipient with the expectation of receiving that communication. Address availability or validation does not by itself establish permission.</p>
+              <p>Pacemailer does not retain legacy scraped or inferred prospect records or community-sourced contact databases. Contact information is not made available to other users through a shared contact database.</p>
               <p>Individuals may request access, correction or removal of personal information by contacting us using the details in Section 18.</p>
             </PolicySection>
 
             <PolicySection number={7} id="email-recipients-and-tracking" title="Email Recipients and Tracking">
               <p>You may receive an email sent by a Pacemailer user without having a Pacemailer account. The sender supplies the recipient information, chooses the message content and initiates sending through their authorized email account.</p>
-              <p>Pacemailer prohibits spam and unsolicited commercial mail. Senders must obtain the recipient's permission for the intended communication, follow applicable privacy and email laws and provider policies, and respect requests to stop contacting recipients. Recipients can contact the sender or Pacemailer at <a href="mailto:shashank@pacemailer.com">shashank@pacemailer.com</a> about unwanted messages or their personal information.</p>
+              <p>Pacemailer prohibits spam and unsolicited commercial mail. Senders must obtain the recipient's permission for the intended communication or use contact information the recipient shared with the expectation of receiving that communication, follow applicable privacy and email laws and provider policies, and respect requests to stop contacting recipients. Recipients can contact the sender or Pacemailer at <a href="mailto:shashank@pacemailer.com">shashank@pacemailer.com</a> about unwanted messages or their personal information.</p>
               <p>If optional email-open tracking is enabled, an outgoing message may contain a small image or similar tracking resource. A request for that resource can provide an estimated open event, its time, and related technical information. These signals may be inaccurate because email clients can block, cache or automatically load images. Senders must obtain any permission required for tracking.</p>
               <p>Pacemailer does not use Gmail mailbox access to check replies or detect bounces.</p>
             </PolicySection>
@@ -650,7 +650,7 @@ export default function PacemailerPrivacyPolicy() {
                 exceptions.
               </p>
               <p>
-                Historical contact records from discontinued discovery and sharing features may remain during migration, deletion and backup-retention processes, or where retention is legally required. We will not use such records for new prospect sourcing or cross-account contact sharing. Individuals can request correction or deletion using the contact details in this policy.
+                No legacy scraped, inferred, or community-sourced prospect records are retained. The retention provisions in this section apply to information used for the current Services, including permitted contact records, account information, templates and individual communication history. Individuals can request correction or deletion using the contact details in this policy.
               </p>
             </PolicySection>
 
@@ -684,7 +684,7 @@ export default function PacemailerPrivacyPolicy() {
                 identity before responding.
               </p>
               <p>
-                If your personal information is held by Pacemailer, including in historical contact records, you may request access, correction or removal by contacting shashank@pacemailer.com. Please provide the relevant email address or other details necessary to identify the record. We may request reasonable identity verification before processing your request.
+                If your personal information is held by Pacemailer, you may request access, correction or removal by contacting shashank@pacemailer.com. Please provide the relevant email address or other details necessary to identify the record. We may request reasonable identity verification before processing your request.
               </p>
             </PolicySection>
 

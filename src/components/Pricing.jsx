@@ -56,7 +56,7 @@ const plans = [
     features: [
       {
         icon: Mail,
-        text: "900 mails per month (30 mails/day)",
+        text: "Up to 10 individual emails per day",
         tone: "neutral",
       },
       {
@@ -105,7 +105,7 @@ const plans = [
     // price: "₹49",
     oldPrice: "₹99",
     priceSuffix: "/ month",
-    summary: "More capacity and essential features for professional correspondence.",
+    summary: "More template options and essential features for professional correspondence.",
     buttonText: "Get Core Plan",
     popular: true,
     discount: true,
@@ -113,7 +113,7 @@ const plans = [
     features: [
       {
         icon: Mail,
-        text: "2,400 mails per month (80 mails/day)",
+        text: "Up to 10 individual emails per day",
         tone: "neutral",
       },
       {
@@ -170,7 +170,7 @@ const plans = [
     features: [
       {
         icon: Mail,
-        text: "12,000 mails per month (400 mails/day)",
+        text: "Up to 10 individual emails per day",
         tone: "neutral",
       },
       {

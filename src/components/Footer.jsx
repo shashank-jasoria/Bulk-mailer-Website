@@ -16,7 +16,7 @@ export default function Footer({ site, darkMode }) {
   return (
     <>
       <footer className="site-footer">
-        <OutreachBanner darkMode={darkMode} />
+        {/* <OutreachBanner /> */}
         <div className="site-footer__inner">
           <div className="site-footer__brand">
             <div className="site-footer__brand-top">
@@ -95,10 +95,7 @@ export default function Footer({ site, darkMode }) {
   );
 }
 
-function OutreachBanner({ darkMode }) {
-  const imageSrc = darkMode
-    ? "/footer-banner-dark.png"
-    : "/footer-banner-light.png";
+function OutreachBanner() {
   return (
     <section className="outreach-banner">
       <div className="outreach-banner__wave outreach-banner__wave--left" />
@@ -138,8 +135,26 @@ function OutreachBanner({ darkMode }) {
             </span>
           </div>
         </div>
-        <div className="">
-          <img src={imageSrc} className="footer-img" alt="" />
+        <div
+          className="outreach-banner__illustration footer-template-illustration"
+          aria-hidden="true"
+        >
+          <div className="footer-template-card">
+            <div className="footer-template-card__heading">
+              <Mail size={19} /> Meeting follow-up
+            </div>
+            <div className="footer-template-card__recipient">
+              To: alex@example.com
+            </div>
+            <div className="footer-template-card__body">
+              <strong>Hi Alex,</strong>
+              <p>Here is the information you requested.</p>
+              <p>Best regards</p>
+            </div>
+            <div className="footer-template-card__action">
+              <Send size={14} /> Send Email
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -19,7 +19,7 @@ export default function Hero({ site }) {
           </h1>
           <p className="hero__lead">
             Create beautiful text and HTML emails, organize your professional contacts,
-            and send personalized messages through your connected email account.
+            and send personalized messages individually through your connected email account.
           </p>
           <div className="hero__actions">
             <a
@@ -47,7 +47,7 @@ export default function Hero({ site }) {
           <article>
             <span className="benefit-strip__index">01</span>
             <strong>Organize contacts</strong>
-            <p>Add and manage contacts using details they have provided or authorized you to use.</p>
+            <p>Manually add and manage contacts using details they have provided for the intended correspondence.</p>
           </article>
           <article>
             <span className="benefit-strip__index">02</span>

@@ -4,17 +4,29 @@ import "../styles/HomeSvg.css";
 export default function HomeSvg({
   className = "",
   panelTheme = "dark",
-  collectedContacts = 70,
-  selectedContacts = 67,
-  mailsPerHour = 80,
 }) {
   const symbolPrefix = useId();
+  const contacts = [
+    { name: "Alex Morgan", email: "alex@example.com", initials: "AM", tone: "violet", sent: true },
+    { name: "Sam Rivera", email: "sam@example.com", initials: "SR", tone: "green", sent: false },
+    { name: "Jordan Lee", email: "jordan@example.com", initials: "JL", tone: "blue", sent: true },
+    { name: "Taylor Chen", email: "taylor@example.com", initials: "TC", tone: "violet", sent: false },
+  ];
+  const sentMessages = [
+    { recipient: "alex", time: "10:42", subject: "Meeting follow-up", preview: "Hi Alex, here are the details we discussed.", attachment: "Meeting-notes.pdf" },
+    { recipient: "jordan", time: "Yesterday", subject: "Requested document", preview: "Hi Jordan, attached is the file you requested.", attachment: "Project-notes.pdf" },
+  ];
+  const icon = (name, className = "") => (
+    <svg className={`lee-icon ${className}`.trim()} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <use href={`#${symbolPrefix}-lee-i-${name}`} />
+    </svg>
+  );
 
   return (
     <figure
       className={`lee-hero ${className}`.trim()}
       role="img"
-      aria-label={`Illustration of LinkedIn Email Extractor beside a Gmail-style Sent folder. The preview highlights ${collectedContacts} collected contacts, ${selectedContacts} selected recipients, a ${mailsPerHour} mails per hour setting, and email verification before sending. All contacts are fictional.`}
+      aria-label="Illustrative Pacemailer preview with fictional, manually added contacts, an individual Send Email action beside each contact, and two example messages in Gmail Sent. This is not a live mailbox."
     >
       <svg
         className="lee-symbols"
@@ -140,21 +152,9 @@ export default function HomeSvg({
           <div className="lee-orbit lee-orbit--two"></div>
         </div>
 
-        {/* <div className="lee-workflow-label">
-          <span className="lee-linkedin-mark">in</span>
-          <span>Find your people</span>
-          <svg
-            className="lee-icon "
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <use href={`#${symbolPrefix}-lee-i-arrow`} />
-          </svg>
-          <span>Start a conversation</span>
-        </div> */}
+        
 
-        {/* The browser window is the main visual; floating cards are siblings, not clipped children. */}
+        
         <div className="lee-browser">
           <div className="lee-tabbar">
             <div className="lee-window-dots">
@@ -171,7 +171,7 @@ export default function HomeSvg({
               >
                 <use href={`#${symbolPrefix}-lee-i-mail`} />
               </svg>
-              <span>Your outreach, connected</span>
+              <span>Your email workspace</span>
               <span className="lee-tab-close">&times;</span>
             </div>
             <svg
@@ -240,7 +240,7 @@ export default function HomeSvg({
           </div>
 
           <div className="lee-workspace">
-            {/* Recreated interface, not a screenshot: text and layout stay editable. */}
+            
             <div className="lee-mail-app">
               <div className="lee-mail-header">
                 <div className="lee-gmail-brand">
@@ -342,7 +342,7 @@ export default function HomeSvg({
                       <use href={`#${symbolPrefix}-lee-i-send`} />
                     </svg>
                     <span>Sent</span>
-                    <small>{selectedContacts}</small>
+                    <small>{sentMessages.length}</small>
                   </div>
                   <div className="lee-folder">
                     <svg
@@ -368,24 +368,24 @@ export default function HomeSvg({
                     </svg>
                   </div>
                   <div className="lee-label-item">
-                    <span></span>Referrals
+                    <span></span>Projects
                   </div>
                   <div className="lee-label-item">
-                    <span></span>Outreach
+                    <span></span>Follow-ups
                   </div>
                 </div>
                 <div className="lee-inbox">
                   <div className="lee-inbox-heading">
                     <div>
                       <h3>Sent</h3>
-                      <p>Good conversations start here.</p>
+                      <p>Your sent messages.</p>
                     </div>
                     <span className="lee-inbox-count">
-                      1&ndash;50 of {selectedContacts}
+                      1&ndash;{sentMessages.length} of {sentMessages.length}
                     </span>
                   </div>
                   <div className="lee-mail-toolbar">
-                    <span className="lee-empty-check"></span>
+                    
                     <svg
                       className="lee-icon "
                       viewBox="0 0 24 24"
@@ -423,216 +423,17 @@ export default function HomeSvg({
                     </span>
                   </div>
                   <div className="lee-messages">
-                    <div className="lee-mail-row">
-                      <span className="lee-empty-check"></span>
-                      <svg
-                        className="lee-icon lee-star"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                        focusable="false"
-                      >
-                        <use href={`#${symbolPrefix}-lee-i-star`} />
-                      </svg>
-                      <div className="lee-message">
-                        <div className="lee-message-meta">
-                          <span>To: alex</span>
-                          <span>10:42</span>
+                    {sentMessages.map((message) => (
+                      <div className="lee-mail-row" key={message.recipient}>
+                        {icon("star", "lee-star")}
+                        <div className="lee-message">
+                          <div className="lee-message-meta"><span>To: {message.recipient}</span><span>{message.time}</span></div>
+                          <div className="lee-message-subject">{message.subject}</div>
+                          <div className="lee-message-preview">{message.preview}</div>
+                          <span className="lee-attachment">{icon("file")}<span>{message.attachment}</span></span>
                         </div>
-                        <div className="lee-message-subject">
-                          Referral request{" "}
-                          <span>&mdash; Software Engineer</span>
-                        </div>
-                        <div className="lee-message-preview">
-                          Hi Alex, I came across your profile...
-                        </div>
-                        <span className="lee-attachment">
-                          <svg
-                            className="lee-icon "
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            focusable="false"
-                          >
-                            <use href={`#${symbolPrefix}-lee-i-file`} />
-                          </svg>
-                          <span>Resume.pdf</span>
-                        </span>
                       </div>
-                    </div>
-                    <div className="lee-mail-row">
-                      <span className="lee-empty-check"></span>
-                      <svg
-                        className="lee-icon lee-star"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                        focusable="false"
-                      >
-                        <use href={`#${symbolPrefix}-lee-i-star`} />
-                      </svg>
-                      <div className="lee-message">
-                        <div className="lee-message-meta">
-                          <span>To: sam</span>
-                          <span>10:42</span>
-                        </div>
-                        <div className="lee-message-subject">
-                          Referral request{" "}
-                          <span>&mdash; Software Engineer</span>
-                        </div>
-                        <div className="lee-message-preview">
-                          Hi Sam, I came across your profile...
-                        </div>
-                        <span className="lee-attachment">
-                          <svg
-                            className="lee-icon "
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            focusable="false"
-                          >
-                            <use href={`#${symbolPrefix}-lee-i-file`} />
-                          </svg>
-                          <span>Resume.pdf</span>
-                        </span>
-                      </div>
-                    </div>
-                    <div className="lee-mail-row">
-                      <span className="lee-empty-check"></span>
-                      <svg
-                        className="lee-icon lee-star"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                        focusable="false"
-                      >
-                        <use href={`#${symbolPrefix}-lee-i-star`} />
-                      </svg>
-                      <div className="lee-message">
-                        <div className="lee-message-meta">
-                          <span>To: jordan</span>
-                          <span>10:41</span>
-                        </div>
-                        <div className="lee-message-subject">
-                          Referral request{" "}
-                          <span>&mdash; Software Engineer</span>
-                        </div>
-                        <div className="lee-message-preview">
-                          Hi Jordan, I came across your profile...
-                        </div>
-                        <span className="lee-attachment">
-                          <svg
-                            className="lee-icon "
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            focusable="false"
-                          >
-                            <use href={`#${symbolPrefix}-lee-i-file`} />
-                          </svg>
-                          <span>Resume.pdf</span>
-                        </span>
-                      </div>
-                    </div>
-                    <div className="lee-mail-row">
-                      <span className="lee-empty-check"></span>
-                      <svg
-                        className="lee-icon lee-star"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                        focusable="false"
-                      >
-                        <use href={`#${symbolPrefix}-lee-i-star`} />
-                      </svg>
-                      <div className="lee-message">
-                        <div className="lee-message-meta">
-                          <span>To: taylor</span>
-                          <span>10:41</span>
-                        </div>
-                        <div className="lee-message-subject">
-                          Referral request{" "}
-                          <span>&mdash; Software Engineer</span>
-                        </div>
-                        <div className="lee-message-preview">
-                          Hi Taylor, I came across your profile...
-                        </div>
-                        <span className="lee-attachment">
-                          <svg
-                            className="lee-icon "
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            focusable="false"
-                          >
-                            <use href={`#${symbolPrefix}-lee-i-file`} />
-                          </svg>
-                          <span>Resume.pdf</span>
-                        </span>
-                      </div>
-                    </div>
-                    <div className="lee-mail-row">
-                      <span className="lee-empty-check"></span>
-                      <svg
-                        className="lee-icon lee-star"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                        focusable="false"
-                      >
-                        <use href={`#${symbolPrefix}-lee-i-star`} />
-                      </svg>
-                      <div className="lee-message">
-                        <div className="lee-message-meta">
-                          <span>To: casey</span>
-                          <span>10:40</span>
-                        </div>
-                        <div className="lee-message-subject">
-                          Referral request{" "}
-                          <span>&mdash; Software Engineer</span>
-                        </div>
-                        <div className="lee-message-preview">
-                          Hi Casey, I came across your profile...
-                        </div>
-                        <span className="lee-attachment">
-                          <svg
-                            className="lee-icon "
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            focusable="false"
-                          >
-                            <use href={`#${symbolPrefix}-lee-i-file`} />
-                          </svg>
-                          <span>Resume.pdf</span>
-                        </span>
-                      </div>
-                    </div>
-                    <div className="lee-mail-row">
-                      <span className="lee-empty-check"></span>
-                      <svg
-                        className="lee-icon lee-star"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                        focusable="false"
-                      >
-                        <use href={`#${symbolPrefix}-lee-i-star`} />
-                      </svg>
-                      <div className="lee-message">
-                        <div className="lee-message-meta">
-                          <span>To: avery</span>
-                          <span>10:40</span>
-                        </div>
-                        <div className="lee-message-subject">
-                          Referral request{" "}
-                          <span>&mdash; Software Engineer</span>
-                        </div>
-                        <div className="lee-message-preview">
-                          Hi Avery, I came across your profile...
-                        </div>
-                        <span className="lee-attachment">
-                          <svg
-                            className="lee-icon "
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            focusable="false"
-                          >
-                            <use href={`#${symbolPrefix}-lee-i-file`} />
-                          </svg>
-                          <span>Resume.pdf</span>
-                        </span>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                   <div className="lee-mail-footnote">
                     <svg
@@ -643,13 +444,13 @@ export default function HomeSvg({
                     >
                       <use href={`#${symbolPrefix}-lee-i-lock`} />
                     </svg>{" "}
-                    Your inbox. Your connections.
+                    Your connected email account.
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Default: dark contacts panel. Set panelTheme='inherit' to follow the page theme. */}
+            
           </div>
         </div>
         <div className={`lee-panel${panelTheme === "dark" ? " dark" : ""}`}>
@@ -686,7 +487,7 @@ export default function HomeSvg({
               >
                 <use href={`#${symbolPrefix}-lee-i-users`} />
               </svg>{" "}
-              Data
+              Contacts
             </span>
             <span className="lee-panel-tab">
               <svg
@@ -714,9 +515,9 @@ export default function HomeSvg({
               </span>
               <div>
                 <h3>
-                  Contact details <span>{collectedContacts}</span>
+                  Contact details <span>{contacts.length}</span>
                 </h3>
-                <p>Collected in the last 24 hours</p>
+                <p>Recent contacts</p>
               </div>
               <svg
                 className="lee-icon "
@@ -739,297 +540,54 @@ export default function HomeSvg({
                 </svg>
                 <span>Search contacts...</span>
               </span>
-              <span className="lee-rate">
-                <svg
-                  className="lee-icon "
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href={`#${symbolPrefix}-lee-i-gauge`} />
-                </svg>
-                <strong>{mailsPerHour} mails/hr</strong>
-                <svg
-                  className="lee-icon "
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href={`#${symbolPrefix}-lee-i-down`} />
-                </svg>
-              </span>
-            </div>
-            <div className="lee-selection-actions">
-              <span className="lee-delete">
-                <svg
-                  className="lee-icon "
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href={`#${symbolPrefix}-lee-i-trash`} />
-                </svg>{" "}
-                Delete ({selectedContacts})
-              </span>
-              <span className="lee-send-button">
-                <svg
-                  className="lee-icon "
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href={`#${symbolPrefix}-lee-i-send`} />
-                </svg>{" "}
-                Send email <span>{selectedContacts}</span>
-              </span>
             </div>
             <div className="lee-verify-banner">
-              <span className="lee-verify-icon">
-                <svg
-                  className="lee-icon "
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href={`#${symbolPrefix}-lee-i-shield`} />
-                </svg>
-              </span>
+              <span className="lee-verify-icon">{icon("shield")}</span>
               <div>
-                <strong>A little check. A better connection.</strong>
-                <p>Verify emails before sending.</p>
+                <strong>One email at a time.</strong>
+                <p>Send only with recipient permission.</p>
               </div>
-              <svg
-                className="lee-icon "
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href={`#${symbolPrefix}-lee-i-arrow`} />
-              </svg>
             </div>
             <div className="lee-contacts-table">
               <div className="lee-table-heading">
-                <span className="lee-check">
-                  <svg
-                    className="lee-icon "
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <use href={`#${symbolPrefix}-lee-i-check`} />
-                  </svg>
-                </span>
                 <span>Name / Email</span>
-                <span>Company</span>
+                <span>Activity</span>
               </div>
-              <div className="lee-contact-row">
-                <span className="lee-check">
-                  <svg
-                    className="lee-icon "
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <use href={`#${symbolPrefix}-lee-i-check`} />
-                  </svg>
-                </span>
-                <div className="lee-person">
-                  <span className="lee-avatar lee-avatar--violet">AM</span>
-                  <span>
-                    <strong>Alex Morgan</strong>
-                    <small>alex@northstar.example</small>
+              {contacts.map((contact) => (
+                <div className="lee-contact-row" key={contact.email}>
+                  <div className="lee-person">
+                    <span className={`lee-avatar lee-avatar--${contact.tone}`}>{contact.initials}</span>
+                    <span>
+                      <strong>{contact.name}</strong>
+                      <small>{contact.email}</small>
+                    </span>
+                  </div>
+                  <span className={`lee-contact-activity${contact.sent ? " lee-contact-activity--sent" : ""}`}>
+                    {icon(contact.sent ? "check" : "send")}
+                    {contact.sent ? "Sent" : "Send Email"}
                   </span>
                 </div>
-                <span className="lee-company">Northstar</span>
-              </div>
-              <div className="lee-contact-row">
-                <span className="lee-check">
-                  <svg
-                    className="lee-icon "
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <use href={`#${symbolPrefix}-lee-i-check`} />
-                  </svg>
-                </span>
-                <div className="lee-person">
-                  <span className="lee-avatar lee-avatar--green">SR</span>
-                  <span>
-                    <strong>Sam Rivera</strong>
-                    <small>sam@acme.example</small>
-                  </span>
-                </div>
-                <span className="lee-company">Acme</span>
-              </div>
-              <div className="lee-contact-row">
-                <span className="lee-check">
-                  <svg
-                    className="lee-icon "
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <use href={`#${symbolPrefix}-lee-i-check`} />
-                  </svg>
-                </span>
-                <div className="lee-person">
-                  <span className="lee-avatar lee-avatar--blue">JL</span>
-                  <span>
-                    <strong>Jordan Lee</strong>
-                    <small>jordan@orbit.example</small>
-                  </span>
-                </div>
-                <span className="lee-company">Orbit</span>
-              </div>
-              <div className="lee-contact-row">
-                <span className="lee-check">
-                  <svg
-                    className="lee-icon "
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <use href={`#${symbolPrefix}-lee-i-check`} />
-                  </svg>
-                </span>
-                <div className="lee-person">
-                  <span className="lee-avatar lee-avatar--violet">TC</span>
-                  <span>
-                    <strong>Taylor Chen</strong>
-                    <small>taylor@lumen.example</small>
-                  </span>
-                </div>
-                <span className="lee-company">Lumen</span>
-              </div>
-              <div className="lee-contact-row">
-                <span className="lee-check">
-                  <svg
-                    className="lee-icon "
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <use href={`#${symbolPrefix}-lee-i-check`} />
-                  </svg>
-                </span>
-                <div className="lee-person">
-                  <span className="lee-avatar lee-avatar--green">CP</span>
-                  <span>
-                    <strong>Casey Patel</strong>
-                    <small>casey@vertex.example</small>
-                  </span>
-                </div>
-                <span className="lee-company">Vertex</span>
-              </div>
+              ))}
             </div>
             <div className="lee-panel-footer">
-              <span>
-                <i></i> {selectedContacts} contacts selected
-              </span>
-              <span>{collectedContacts} total</span>
+              <span><i></i> Individual sending</span>
+              <span>Illustrative example</span>
             </div>
           </div>
         </div>
-
-        {/* Floating callouts: alternative to the application counter in the reference. */}
-        {/* <div className="lee-floating lee-ready-card">
-          <span className="lee-ready-icon">
-            <svg
-              className="lee-icon "
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <use href={`#${symbolPrefix}-lee-i-send`} />
-            </svg>
-          </span>
-          <div>
-            <strong>{selectedContacts} contacts selected</strong>
-            <span>Personalize. Verify. Send.</span>
-          </div>
-          <span className="lee-ready-check">
-            <svg
-              className="lee-icon "
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <use href={`#${symbolPrefix}-lee-i-check`} />
-            </svg>
-          </span>
-        </div> */}
 
         <div className="lee-floating lee-collection-card">
           <div className="lee-collection-title">
-            <span>Contacts collected</span>
-            <span>
-              <svg
-                className="lee-icon "
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href={`#${symbolPrefix}-lee-i-arrow-up`} />
-              </svg>
-            </span>
+            <span>Personalized templates</span>
+            <span>{icon("file")}</span>
           </div>
-          <div className="lee-collection-metric">
-            {collectedContacts}
-            <span>
-              <svg
-                className="lee-icon "
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href={`#${symbolPrefix}-lee-i-users`} />
-              </svg>
-            </span>
+          <div className="lee-template-preview">
+            <strong>Meeting follow-up</strong>
+            <p>Hi Alex,</p>
+            <p>Here is the information you requested.</p>
           </div>
-          <p>New connections. More possibilities.</p>
-          <div className="lee-collection-divider"></div>
-          <div className="lee-collection-footer">
-            <div className="lee-avatar-stack">
-              <span>AM</span>
-              <span>SR</span>
-              <span>JL</span>
-              <span>+</span>
-            </div>
-            <div>
-              <strong>Your next hello</strong>
-              <small>starts on LinkedIn</small>
-            </div>
-          </div>
+          <div className="lee-template-caption">{icon("check")} Text &amp; HTML emails</div>
         </div>
-
-        {/* <div className="lee-floating lee-verification-card">
-          <span className="lee-verification-icon">
-            <svg
-              className="lee-icon "
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <use href={`#${symbolPrefix}-lee-i-shield`} />
-            </svg>
-          </span>
-          <div>
-            <strong>Verify before you send.</strong>
-            <span>Make every connection count.</span>
-          </div>
-          <svg
-            className="lee-icon lee-verification-spark"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <use href={`#${symbolPrefix}-lee-i-spark`} />
-          </svg>
-        </div> */}
-        {/* <div className="lee-bottom-note">
-          <span></span>FROM A PROFILE TO A PERSONAL EMAIL<span></span>
-        </div> */}
       </div>
     </figure>
   );

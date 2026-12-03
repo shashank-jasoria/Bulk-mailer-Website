@@ -23,15 +23,15 @@ const features = [
     icon: Mail,
     free: {
       type: "text",
-      text: "30 mails / day",
+      text: "10 individual emails / day",
     },
     core: {
       type: "text",
-      text: "80 mails / day",
+      text: "10 individual emails / day",
     },
     pro: {
       type: "text",
-      text: "400 mails / day",
+      text: "10 individual emails / day",
     },
   },
 

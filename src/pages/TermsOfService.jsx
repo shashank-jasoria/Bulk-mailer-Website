@@ -21,7 +21,7 @@ import "../styles/PacemailerPrivacyPolicy.css";
 
 const TERMS_DETAILS = {
   effectiveDate: "October 12, 2026",
-  lastUpdated: "December 1, 2026",
+  lastUpdated: "December 4, 2026",
   legalName: "Shashank",
   businessAddress: "Rajsthan, India",
   contactEmail: "shashank@pacemailer.com",
@@ -573,7 +573,7 @@ export default function PacemailerTermsOfService() {
             >
               <h3>7.1 User-directed sending</h3>
               <p>
-                Pacemailer provides tools for preparing and sending emails at the direction of account holders. You are responsible for the recipients you select, the content you send, and the purposes of your communications. You must obtain permission for the intended communication before sending. Pacemailer does not authorize unsolicited commercial messages.
+                Pacemailer provides tools for preparing and individually initiating professional emails at the direction of account holders. You are responsible for the recipients you select, the content you send, and the purposes of your communications. You must obtain permission for the intended communication before sending. Pacemailer does not authorize unsolicited commercial messages.
               </p>
               <h3>7.2 Compliance with email laws</h3>
               <p>
@@ -588,11 +588,11 @@ export default function PacemailerTermsOfService() {
               <p>In addition, you must:</p>
               <BulletList
                 items={[
-                  "Obtain valid recipient consent for the intended communication before sending messages; do not rely on address availability or technical validation as permission.",
+                  "Obtain recipient permission for the intended communication, or use contact information the recipient shared with the expectation of receiving that communication; do not rely on address availability or technical validation as permission.",
                   "Accurately identify yourself or the organization responsible for the message.",
                   "Use accurate sender information and non-deceptive subject lines.",
                   "Include any legally required business contact information or physical mailing address.",
-                  "Provide an appropriate method to unsubscribe or opt out.",
+                  "Honor all applicable opt-out requirements; individual non-marketing correspondence does not require a marketing unsubscribe footer where the applicable rules do not require one.",
                   "Honor unsubscribe requests, objections, and requests to stop contacting recipients.",
                   "Maintain appropriate suppression records to avoid contacting individuals who have opted out.",
                 ]}
@@ -763,8 +763,7 @@ export default function PacemailerTermsOfService() {
                 Pacemailer may enforce limits through backend systems and
                 account-access controls. Queued or pending email requests may
                 temporarily reserve part of your daily sending allowance while
-                processing is underway. Where a request exceeds your available
-                quota, Pacemailer may limit the request to the permitted amount.
+                processing is underway. Where your available quota is exhausted, Pacemailer may reject the sending request.
               </p>
               <h3>10.4 Changes to plans</h3>
               <p>
@@ -898,7 +897,7 @@ export default function PacemailerTermsOfService() {
                 applicable laws or third-party rights.
               </p>
               <h3>12.4 Professional contact information</h3>
-              <p>Contact information is supplied by account holders for their own authorized correspondence. Users must not use the Services to distribute shared prospect lists or to source recipients without permission. Historical contact records are subject to the retention and transition provisions of our Privacy Policy. Google API data remains subject to the applicable platform restrictions.</p>
+              <p>Contact information is supplied by account holders for their own authorized correspondence. Users must not use the Services to distribute shared prospect lists or to source recipients without permission. Contact data is handled in accordance with our Privacy Policy. Google API data remains subject to the applicable platform restrictions.</p>
               <h3>12.5 Data deletion and retention</h3>
               <p>
                 Account information, contact records, templates, attachments,
@@ -906,7 +905,7 @@ export default function PacemailerTermsOfService() {
                 Following account deletion or termination, information will be
                 handled in accordance with our Privacy Policy, including
                 applicable retention obligations, backup cycles, lawful
-                exceptions, and any historical data retention disclosed in the Privacy Policy.
+                exceptions.
               </p>
             </TermsSection>
 

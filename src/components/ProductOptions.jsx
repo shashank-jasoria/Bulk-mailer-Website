@@ -88,12 +88,12 @@ const productSections = [
     eyebrow: "Email sending",
     title: "Send through the email account you already use.",
     description:
-      "Connect your authorized email account and send messages to recipients who have agreed to receive them.",
+      "Connect your authorized email account and send individual messages to recipients who have given permission or invited that specific correspondence.",
     features: [
       {
         icon: Send,
         title: "Your email account",
-        description: "Send using your connected Gmail or Microsoft account.",
+        description: "Initiate each email individually using your connected Gmail or Microsoft account.",
       },
       {
         icon: MailCheck,
@@ -152,10 +152,10 @@ const productSections = [
 ];
 
 const productVideos = [
-  "/Website-Save.mp4",
-  "/Website-Template.mp4",
-  "/Website-mail.mp4",
-  "/Website-Dashboard.mp4",
+  "/Website-Save-v2.mp4",
+  "/Website-Template-v2.mp4",
+  "/Website-mail-v2.mp4",
+  "/Website-Dashboard-v2.mp4",
 ];
 
 export default function ProductOptions() {
@@ -163,12 +163,12 @@ export default function ProductOptions() {
     <section className="section" id="product">
       <div className="container">
         <div className="section-heading section-heading--center reveal">
-          <p className="section-kicker">From research to follow-up</p>
-          <h2>One workspace around the full prospecting loop.</h2>
+          <p className="section-kicker">From contact to conversation</p>
+          <h2>One workspace for your professional correspondence.</h2>
           <p>
-            The extension handles the fast moment-by-moment workflow. Your SaaS
-            backend and web app handle contacts, templates, sending, account
-            access, billing, and analytics.
+            Manually add your contacts, prepare personalized emails, send each
+            message individually through your connected account, and review
+            your email activity in one place.
           </p>
         </div>
 
